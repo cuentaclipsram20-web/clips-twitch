@@ -6,15 +6,25 @@ streamers:
   - login: thegrefg
   - login: rubius
   - login: peereira7
-  # Para poner la cámara arriba y el juego abajo, añade la posición de la facecam
+  # La cámara se detecta sola. Si en algún streamer falla, puedes fijarla a mano
   # en fracciones de la pantalla [x, y, ancho, alto]. Ejemplo (cámara arriba a la izquierda):
   # - login: ibai
   #   facecam: [0.0, 0.0, 0.25, 0.30]
 
-max_clips_por_stream: 8   # cuántos clips como máximo por directo
-duracion_max: 59          # segundos (menos de 60 sirve para TikTok, Reels y Shorts)
+# Selección de momentos
+candidatos: 20            # cuántos clips de espectadores revisa Claude por directo
+picos_chat: 6             # momentos extra sacados del chat (sin clip de espectadores)
+puntuacion_minima: 7      # solo te llegan los que Claude puntúa con 7/10 o más
+max_clips_por_stream: 6   # máximo de clips que te llegan por directo
+modelo_juez: claude-haiku-5-5      # puntúa todos los candidatos (muy barato)
+modelo_ganchos: claude-sonnet-5-5  # escribe el gancho de los elegidos (más gracioso)
+
+# Montaje
+duracion_max: 59          # segundos
+gancho: true              # texto grande los primeros segundos (y portada)
+segundos_gancho: 3
 subtitulos: true
 idioma: es
 modelo_whisper: small     # tiny (rápido), base, small (recomendado), medium (lento)
-usar_chat: true           # analizar el chat del VOD para encontrar momentos sin clip
+usar_chat: true
 hashtags: [humor, gaming, parati]

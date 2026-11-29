@@ -4,12 +4,14 @@ import requests
 
 class Telegram:
     def __init__(self, token, chat_id=None):
-        self.base = f"https://api.telegram.org/bot{token}"
+        self.base = f"https://api.telegram.org/bot{token.strip()}"
         self.chat_id = chat_id or self._discover_chat()
 
     def _discover_chat(self):
         """Busca el chat de quien escribió al bot (hay que escribirle 'hola' antes)."""
         r = requests.get(f"{self.base}/getUpdates", timeout=20).json()
+        if not r.get("ok"):
+            raise RuntimeError(f"Telegram rechaza el token ({r.get('description')}). Revisa el secreto TELEGRAM_BOT_TOKEN.")
         for upd in reversed(r.get("result", [])):
             msg = upd.get("message") or upd.get("edited_message")
             if msg:

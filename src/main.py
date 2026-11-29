@@ -14,6 +14,7 @@ from pathlib import Path
 
 import yaml
 
+import ai
 import moments
 import render
 from telegram import Telegram
@@ -82,6 +83,7 @@ def check():
             pending.append({
                 "login": login, "user_id": u["id"],
                 "started_at": st.get("started_at"), "ended_at": now_iso(), "attempts": 0,
+                "game": st.get("game", ""),
             })
             st["live"] = False
 
@@ -108,10 +110,13 @@ def check():
 def process_job(job, cfg, tw, tg):
     login = job["login"]
     scfg = next((s for s in cfg["streamers"] if s["login"].lower() == login), {})
-    max_clips = cfg.get("max_clips_por_stream", 8)
+    max_clips = cfg.get("max_clips_por_stream", 6)
     max_dur = cfg.get("duracion_max", 59)
+    min_score = cfg.get("puntuacion_minima", 7)
+    use_ai = ai.enabled()
 
     vod = tw.latest_vod(job["user_id"])
+
     def ts(s):
         return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
@@ -123,52 +128,100 @@ def process_job(job, cfg, tw, tg):
 
     clips = tw.clips(job["user_id"], job["started_at"], job["ended_at"])
     print(f"{len(clips)} clips de espectadores")
+    samples = sample_chat(vod["id"], vod_dur) if vod_ok and cfg.get("usar_chat", True) else []
+    print(f"Chat: {len(samples)} muestras")
+    peaks = moments.chat_peaks(samples, cfg["keywords"], n=cfg.get("picos_chat", 6))
+    cands = moments.candidates(clips, peaks, cfg.get("candidatos", 20) if use_ai else max_clips)
+    game = job.get("game", "")
 
-    peaks = []
-    if vod_ok and cfg.get("usar_chat", True):
-        samples = sample_chat(vod["id"], vod_dur)
-        print(f"Chat: {len(samples)} muestras")
-        peaks = moments.chat_peaks(samples, cfg["keywords"], n=max_clips)
-
-    chosen = moments.pick(clips, peaks, max_clips, max_dur)
     hours = f"{vod_dur // 3600}h{vod_dur % 3600 // 60:02d}" if vod_dur else ""
     tg.text(f"🔴 {login} ha terminado el directo {hours}\n"
-            f"Preparando {len(chosen)} clips ({len(clips)} clips de espectadores, {len(peaks)} picos de chat)")
-    if not chosen:
+            f"Revisando {len(cands)} momentos ({len(clips)} clips de espectadores, {len(peaks)} picos de chat)"
+            + ("" if use_ai else "\n(sin API de Claude: elijo por visitas y uso el título como gancho)"))
+    if not cands:
         return
 
     work = OUT / f"{login}-{job['ended_at'][:10]}"
     work.mkdir(parents=True, exist_ok=True)
-    for i, m in enumerate(chosen, 1):
+    stream_cam = scfg.get("facecam")
+
+    # 1) Descargar, transcribir y puntuar cada candidato
+    scored = []
+    for i, m in enumerate(cands, 1):
         try:
-            raw = work / f"{i:02d}_raw.mp4"
+            raw = work / f"c{i:02d}.mp4"
             if m["kind"] == "clip":
                 render.download(m["url"], raw)
-                source, info = m["url"], f"👀 {m['views']} vistas en Twitch · {m['title']}"
+                m["source"] = m["url"]
+                t0 = m["vod_offset"] or 0
             else:
                 render.download(vod["url"], raw, m["start"], m["end"])
                 t = int(m["start"])
-                source = f"{vod['url']}?t={t // 3600}h{t % 3600 // 60}m{t % 60}s"
-                info = f"💬 Pico de chat (puntuación {m['score']})"
-            ass = None
-            if cfg.get("subtitulos", True):
-                words = render.transcribe(raw, cfg.get("idioma", "es"), cfg.get("modelo_whisper", "small"))
-                if words:
-                    ass = work / f"{i:02d}.ass"
-                    render.write_ass(words, ass)
+                m["source"] = f"{vod['url']}?t={t // 3600}h{t % 3600 // 60}m{t % 60}s"
+                t0 = m["start"]
+            _, _, dur = render.probe(raw)
+            m.update(raw=raw, dur=dur)
+            m["words"] = render.transcribe(raw, cfg.get("idioma", "es"), cfg.get("modelo_whisper", "small")) \
+                if cfg.get("subtitulos", True) or use_ai else []
+            if use_ai:
+                m["frames"] = render.frames(raw, 6, work)
+                chat = moments.chat_near(samples, t0, t0 + dur)
+                j = ai.judge(cfg.get("modelo_juez", "claude-haiku-5-5"), login, game, m["title"],
+                             m["views"], dur, m["words"], chat, m["frames"])
+                print(f"Candidato {i}: {j['puntuacion']}/10 · {j.get('que_pasa', '')}")
+                m.update(score=j["puntuacion"], que_pasa=j.get("que_pasa", ""), motivo=j.get("motivo", ""),
+                         start=float(j.get("inicio", 0)), end=float(j.get("fin", dur)))
+            else:
+                m.update(score=10.0, que_pasa="", motivo="", start=0.0, end=dur)
+            m["start"] = min(max(m["start"], 0.0), max(dur - 5, 0.0))
+            m["end"] = min(max(m["end"], m["start"] + 5), dur, m["start"] + max_dur)
+            scored.append(m)
+        except Exception:
+            traceback.print_exc()
+
+    if use_ai:
+        best = sorted([m for m in scored if m["score"] >= min_score], key=lambda m: m["score"], reverse=True)
+    else:
+        best = sorted(scored, key=lambda m: m["views"], reverse=True)
+    best = best[:max_clips]
+    if not best:
+        tg.text(f"😐 Ningún momento de {login} llega al {min_score}/10. Hoy no hay clips buenos.")
+        return
+
+    # 2) Montar los mejores con gancho, cámara arriba y gameplay abajo
+    for i, m in enumerate(best, 1):
+        try:
+            if use_ai:
+                hk = ai.hook(cfg.get("modelo_ganchos", "claude-sonnet-5-5"), login, m["title"],
+                             m["words"], m["que_pasa"], m["frames"])
+            else:
+                hk = {"gancho": ai.fallback_hook(m["title"]), "descripcion": m["title"], "hashtags": []}
+            if stream_cam:
+                layout = ("cam", stream_cam)
+            else:
+                layout = render.detect_facecam(m["raw"])
+                print(f"Cámara detectada: {layout}")
+            words = [(s - m["start"], e - m["start"], w) for s, e, w in m["words"]
+                     if s >= m["start"] and e <= m["end"]]
+            ass = work / f"{login}_{i:02d}.ass"
+            render.write_ass(words if cfg.get("subtitulos", True) else [], ass,
+                             hook=hk.get("gancho") if cfg.get("gancho", True) else None,
+                             hook_secs=cfg.get("segundos_gancho", 3))
             final = work / f"{login}_{i:02d}.mp4"
-            render.vertical(raw, final, max_dur, scfg.get("facecam"), ass)
+            render.vertical(m["raw"], final, m["start"], m["end"], layout, ass)
             if final.stat().st_size > 48 * 1024 * 1024:  # límite de Telegram: 50 MB
                 small = work / f"{login}_{i:02d}_s.mp4"
                 render.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(final), "-c:v", "libx264",
                             "-crf", "30", "-preset", "veryfast", "-c:a", "copy", str(small)])
                 final = small
-            tags = " ".join(f"#{t}" for t in [login, "twitch", "clips", "streamer"] + cfg.get("hashtags", []))
-            tg.video(final, f"🎬 {login} · clip {i}/{len(chosen)}\n{info}\n🔗 {source}\n\n{tags}")
-            raw.unlink(missing_ok=True)
+            tags = " ".join(dict.fromkeys("#" + t.lstrip("#").replace(" ", "").lower() for t in
+                            [login, "twitch", "clips"] + hk.get("hashtags", []) + cfg.get("hashtags", [])))
+            score = f"⭐ {m['score']:.0f}/10 · {m['motivo']}\n" if use_ai else f"👀 {m['views']} visitas\n"
+            tg.video(final, f"🎬 {hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}\n\n"
+                            f"{score}🔗 {m['source']}")
         except Exception:
             traceback.print_exc()
-            tg.text(f"⚠️ No he podido hacer el clip {i} de {login}")
+            tg.text(f"⚠️ No he podido montar el clip {i} de {login}")
 
 
 def process():

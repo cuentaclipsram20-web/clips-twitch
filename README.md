@@ -2,9 +2,10 @@
 
 Vigila a tus streamers de Twitch cada 5 minutos. Cuando uno termina un directo:
 
-1. Coge los clips más vistos que han hecho los espectadores durante ese directo.
-2. Analiza el chat del VOD para encontrar momentos con mucho jaleo que nadie ha clipeado.
-3. Los pasa a vertical 9:16 (menos de 60 s), con subtítulos grandes estilo TikTok.
+1. Reúne candidatos: los clips más vistos de los espectadores (sin repetidos) y picos de chat del VOD.
+2. Claude ve cada candidato (fotogramas, transcripción y chat), lo puntúa del 1 al 10 y recorta el tramo bueno.
+3. Solo los que pasan del mínimo se montan: cámara del streamer arriba (2/5), gameplay abajo (3/5),
+   gancho en grande los 3 primeros segundos y subtítulos estilo TikTok.
 4. Te los manda al móvil por Telegram (y quedan 7 días en la pestaña *Actions* de GitHub).
 
 ## Secretos necesarios (Settings → Secrets and variables → Actions)
@@ -14,6 +15,7 @@ Vigila a tus streamers de Twitch cada 5 minutos. Cuando uno termina un directo:
 | `TWITCH_CLIENT_ID` | ID de cliente de tu aplicación de dev.twitch.tv |
 | `TWITCH_CLIENT_SECRET` | Secreto de cliente de esa aplicación |
 | `TELEGRAM_BOT_TOKEN` | Token que te dio @BotFather |
+| `ANTHROPIC_API_KEY` | (Opcional, recomendado) Clave de la API de Claude: puntúa los momentos y escribe los ganchos |
 
 ## Cosas que puedes cambiar
 
