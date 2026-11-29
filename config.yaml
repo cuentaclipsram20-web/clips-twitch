@@ -4,6 +4,8 @@ streamers:
   - login: illojuan
   - login: auronplay
   - login: thegrefg
+  - login: rubius
+  - login: peereira7
   # Para poner la cámara arriba y el juego abajo, añade la posición de la facecam
   # en fracciones de la pantalla [x, y, ancho, alto]. Ejemplo (cámara arriba a la izquierda):
   # - login: ibai
