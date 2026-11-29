@@ -14,16 +14,16 @@
       "game": "Grand Theft Auto VI"
     },
     "rubius": {
-      "live": false,
-      "started_at": "2026-11-28T17:15:01Z",
+      "live": true,
+      "started_at": "2026-11-29T18:19:59Z",
       "user_id": "39276140",
-      "game": "Just Chatting"
+      "game": "Grand Theft Auto VI"
     },
     "peereira7": {
       "live": true,
       "started_at": "2026-11-28T09:45:37Z",
       "user_id": "182714869",
-      "game": "HANDS OVER"
+      "game": "$cam With Your Friends"
     }
   },
   "telegram_chat_id": 1378982904
