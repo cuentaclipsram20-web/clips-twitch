@@ -7,6 +7,14 @@
       "ended_at": "2026-11-27T02:02:27Z",
       "attempts": 0,
       "test": true
+    },
+    {
+      "login": "illojuan",
+      "user_id": "90075649",
+      "started_at": "2026-11-26T18:29:17Z",
+      "ended_at": "2026-11-27T02:02:27Z",
+      "attempts": 0,
+      "test": true
     }
   ],
   "streamers": {
