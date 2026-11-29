@@ -1,23 +1,71 @@
-"""Usa la API de Claude para puntuar momentos y escribir el gancho de cada clip.
+"""Usa una IA con visión para puntuar momentos y escribir el gancho de cada clip.
 
-Si no hay ANTHROPIC_API_KEY, se usa un modo gratuito más simple (visitas y
-título del clip de Twitch como gancho).
+- GEMINI_API_KEY    -> Gemini Flash de Google (plan gratuito, sin tarjeta).
+- ANTHROPIC_API_KEY -> Claude (de pago, por uso).
+Sin ninguna clave se usa un modo más simple (visitas y título del clip de Twitch).
 """
 import base64
 import json
 import os
 import re
+import time
 
 import requests
 
 API = "https://api.anthropic.com/v1/messages"
+GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_MODEL = "gemini-flash-latest"
+
+
+def _key(name):
+    return os.environ.get(name, "").strip()
+
+
+def provider():
+    if _key("GEMINI_API_KEY"):
+        return "gemini"
+    if _key("ANTHROPIC_API_KEY"):
+        return "claude"
+    return None
 
 
 def enabled():
-    return bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())
+    return provider() is not None
+
+
+def _parse(text):
+    m = re.search(r"\{.*\}", text, re.S)
+    return json.loads(m.group(0))
+
+
+def _call_gemini(content, max_tokens):
+    parts = []
+    for c in content:
+        if c["type"] == "text":
+            parts.append({"text": c["text"]})
+        else:
+            parts.append({"inline_data": {"mime_type": "image/jpeg", "data": c["source"]["data"]}})
+    model = os.environ.get("GEMINI_MODEL", "").strip() or GEMINI_MODEL
+    body = {"contents": [{"parts": parts}],
+            "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": max_tokens * 4}}
+    for attempt in range(6):
+        r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
+                          json=body, timeout=120)
+        if r.status_code in (429, 503):  # límite del plan gratuito: esperar y reintentar
+            time.sleep(20 * (attempt + 1))
+            continue
+        if not r.ok:
+            raise RuntimeError(f"API de Gemini: {r.status_code} {r.text[:300]}")
+        cand = r.json()["candidates"][0]
+        text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+        time.sleep(4)  # no pasar de ~15 peticiones por minuto
+        return _parse(text)
+    raise RuntimeError("API de Gemini: demasiadas peticiones, inténtalo más tarde")
 
 
 def _call(model, content, max_tokens=600):
+    if provider() == "gemini":
+        return _call_gemini(content, max_tokens)
     r = requests.post(
         API,
         headers={
@@ -31,8 +79,7 @@ def _call(model, content, max_tokens=600):
     if not r.ok:
         raise RuntimeError(f"API de Claude: {r.status_code} {r.text[:300]}")
     text = "".join(b.get("text", "") for b in r.json()["content"])
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0))
+    return _parse(text)
 
 
 def _frames_content(frames):

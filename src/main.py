@@ -114,6 +114,8 @@ def process_job(job, cfg, tw, tg):
     max_dur = cfg.get("duracion_max", 59)
     min_score = cfg.get("puntuacion_minima", 7)
     use_ai = ai.enabled()
+    if cfg.get("modelo_gemini"):
+        os.environ.setdefault("GEMINI_MODEL", str(cfg["modelo_gemini"]))
 
     vod = tw.latest_vod(job["user_id"])
 
@@ -137,7 +139,7 @@ def process_job(job, cfg, tw, tg):
     hours = f"{vod_dur // 3600}h{vod_dur % 3600 // 60:02d}" if vod_dur else ""
     tg.text(f"🔴 {login} ha terminado el directo {hours}\n"
             f"Revisando {len(cands)} momentos ({len(clips)} clips de espectadores, {len(peaks)} picos de chat)"
-            + ("" if use_ai else "\n(sin API de Claude: elijo por visitas y uso el título como gancho)"))
+            + ("" if use_ai else "\n(sin IA: elijo por visitas y uso el título como gancho)"))
     if not cands:
         return
 
