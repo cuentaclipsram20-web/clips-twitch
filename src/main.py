@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+sys.stdout.reconfigure(line_buffering=True)  # que el registro de GitHub se vea al momento
+
 import ai
 import moments
 import render
@@ -165,11 +167,18 @@ def process_job(job, cfg, tw, tg):
             m.update(raw=raw, dur=dur)
             m["words"] = render.transcribe(raw, cfg.get("idioma", "es"), cfg.get("modelo_whisper", "small")) \
                 if cfg.get("subtitulos", True) or use_ai else []
+            j = None
             if use_ai:
                 m["frames"] = render.frames(raw, 6, work)
                 chat = moments.chat_near(samples, t0, t0 + dur)
-                j = ai.judge(cfg.get("modelo_juez", "claude-haiku-5-5"), login, game, m["title"],
-                             m["views"], dur, m["words"], chat, m["frames"])
+                try:
+                    j = ai.judge(cfg.get("modelo_juez", "claude-haiku-5-5"), login, game, m["title"],
+                                 m["views"], dur, m["words"], chat, m["frames"])
+                except Exception as e:
+                    print(f"La IA ha fallado ({e}). Sigo sin IA para este directo.")
+                    tg.text(f"⚠️ La IA ha fallado: {str(e)[:200]}\nSigo sin IA (por visitas).")
+                    use_ai = False
+            if j:
                 print(f"Candidato {i}: {j['puntuacion']}/10 · {j.get('que_pasa', '')}")
                 m.update(score=j["puntuacion"], que_pasa=j.get("que_pasa", ""), motivo=j.get("motivo", ""),
                          start=float(j.get("inicio", 0)), end=float(j.get("fin", dur)))
@@ -193,10 +202,14 @@ def process_job(job, cfg, tw, tg):
     # 2) Montar los mejores con gancho, cámara arriba y gameplay abajo
     for i, m in enumerate(best, 1):
         try:
+            hk = None
             if use_ai:
-                hk = ai.hook(cfg.get("modelo_ganchos", "claude-sonnet-5-5"), login, m["title"],
-                             m["words"], m["que_pasa"], m["frames"])
-            else:
+                try:
+                    hk = ai.hook(cfg.get("modelo_ganchos", "claude-sonnet-5-5"), login, m["title"],
+                                 m["words"], m["que_pasa"], m["frames"])
+                except Exception as e:
+                    print(f"No he podido escribir el gancho con IA: {e}")
+            if not hk:
                 hk = {"gancho": ai.fallback_hook(m["title"]), "descripcion": m["title"], "hashtags": []}
             if stream_cam:
                 layout = ("cam", stream_cam)

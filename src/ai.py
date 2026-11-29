@@ -49,10 +49,15 @@ def _call_gemini(content, max_tokens):
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": max_tokens * 4}}
     for attempt in range(6):
+        print(f"Preguntando a Gemini ({model})...", flush=True)
         r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
-                          json=body, timeout=120)
+                          json=body, timeout=90)
         if r.status_code in (429, 503):  # límite del plan gratuito: esperar y reintentar
-            time.sleep(20 * (attempt + 1))
+            wait = 15 * (attempt + 1)
+            print(f"Gemini {r.status_code}: {r.text[:200]} -> espero {wait}s", flush=True)
+            if attempt >= 3:
+                break
+            time.sleep(wait)
             continue
         if not r.ok:
             raise RuntimeError(f"API de Gemini: {r.status_code} {r.text[:300]}")
@@ -60,7 +65,7 @@ def _call_gemini(content, max_tokens):
         text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
         time.sleep(4)  # no pasar de ~15 peticiones por minuto
         return _parse(text)
-    raise RuntimeError("API de Gemini: demasiadas peticiones, inténtalo más tarde")
+    raise RuntimeError("API de Gemini: límite del plan gratuito alcanzado")
 
 
 def _call(model, content, max_tokens=600):
