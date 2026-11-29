@@ -1,5 +1,14 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "login": "illojuan",
+      "user_id": "90075649",
+      "started_at": "2026-11-26T18:29:17Z",
+      "ended_at": "2026-11-27T02:02:27Z",
+      "attempts": 0,
+      "test": true
+    }
+  ],
   "streamers": {
     "illojuan": {
       "live": false
@@ -12,6 +21,18 @@
       "started_at": "2026-11-28T18:48:28Z",
       "user_id": "48878319",
       "game": "Grand Theft Auto VI"
+    },
+    "rubius": {
+      "live": true,
+      "started_at": "2026-11-28T17:15:01Z",
+      "user_id": "39276140",
+      "game": "Grand Theft Auto VI"
+    },
+    "peereira7": {
+      "live": true,
+      "started_at": "2026-11-28T09:45:37Z",
+      "user_id": "182714869",
+      "game": "Just Chatting"
     }
   },
   "telegram_chat_id": 1378982904
