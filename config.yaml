@@ -1,0 +1,18 @@
+# Configuración de los clips. Puedes editar este archivo desde la web de GitHub (icono del lápiz).
+
+streamers:
+  - login: illojuan
+  - login: auronplay
+  - login: thegrefg
+  # Para poner la cámara arriba y el juego abajo, añade la posición de la facecam
+  # en fracciones de la pantalla [x, y, ancho, alto]. Ejemplo (cámara arriba a la izquierda):
+  # - login: ibai
+  #   facecam: [0.0, 0.0, 0.25, 0.30]
+
+max_clips_por_stream: 8   # cuántos clips como máximo por directo
+duracion_max: 59          # segundos (menos de 60 sirve para TikTok, Reels y Shorts)
+subtitulos: true
+idioma: es
+modelo_whisper: small     # tiny (rápido), base, small (recomendado), medium (lento)
+usar_chat: true           # analizar el chat del VOD para encontrar momentos sin clip
+hashtags: [humor, gaming, parati]
