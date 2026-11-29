@@ -14,7 +14,7 @@
       "game": "Grand Theft Auto VI"
     },
     "rubius": {
-      "live": true,
+      "live": false,
       "started_at": "2026-11-28T17:15:01Z",
       "user_id": "39276140",
       "game": "Just Chatting"
@@ -23,7 +23,7 @@
       "live": true,
       "started_at": "2026-11-28T09:45:37Z",
       "user_id": "182714869",
-      "game": "Just Chatting"
+      "game": "Wii Party"
     }
   },
   "telegram_chat_id": 1378982904
