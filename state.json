@@ -5,7 +5,10 @@
       "live": false
     },
     "auronplay": {
-      "live": false
+      "live": true,
+      "started_at": "2026-12-01T15:14:30Z",
+      "user_id": "459331509",
+      "game": "Grand Theft Auto VI"
     },
     "thegrefg": {
       "live": false,
