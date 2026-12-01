@@ -11,10 +11,10 @@
       "game": "Grand Theft Auto VI"
     },
     "thegrefg": {
-      "live": false,
-      "started_at": "2026-12-01T00:04:29Z",
+      "live": true,
+      "started_at": "2026-12-01T23:27:23Z",
       "user_id": "48878319",
-      "game": "Grand Theft Auto VI"
+      "game": "Just Chatting"
     },
     "rubius": {
       "live": true,
@@ -26,7 +26,7 @@
       "live": true,
       "started_at": "2026-11-30T10:43:32Z",
       "user_id": "182714869",
-      "game": "Rocket League"
+      "game": "Wii Party"
     }
   },
   "telegram_chat_id": 1378982904
