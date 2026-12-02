@@ -14,7 +14,7 @@ import requests
 
 API = "https://api.anthropic.com/v1/messages"
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-GEMINI_MODEL = "gemini-flash-latest"
+GEMINI_MODEL = "gemini-flash-lite-latest"
 
 
 def _key(name):
@@ -49,11 +49,16 @@ def _call_gemini(content, max_tokens):
             "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": max_tokens * 4}}
     primary = os.environ.get("GEMINI_MODEL", "").strip() or GEMINI_MODEL
     # Si el modelo principal está saturado, se prueba con el Lite (suele tener menos demanda).
-    for model in dict.fromkeys([primary, "gemini-flash-lite-latest"]):
+    for model in dict.fromkeys([primary, "gemini-flash-lite-latest", "gemini-flash-latest"]):
         for attempt in range(3):
             print(f"Preguntando a Gemini ({model})...", flush=True)
-            r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
-                              json=body, timeout=90)
+            try:
+                r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
+                                  json=body, timeout=60)
+            except requests.RequestException as e:
+                print(f"Gemini no responde ({type(e).__name__}) -> espero 10s", flush=True)
+                time.sleep(10)
+                continue
             if r.status_code in (429, 500, 503):
                 wait = 10 * (attempt + 1)
                 print(f"Gemini {r.status_code}: {r.text[:160]} -> espero {wait}s", flush=True)

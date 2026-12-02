@@ -236,7 +236,9 @@ def process_job(job, cfg, tw, tg, state):
             score = f"⭐ {m['score']:.0f}/10 · {m['motivo']}\n" if use_ai else f"👀 {m['views']} visitas\n"
             post_text = f"{hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}".strip()
             status = ""
-            if publisher.enabled(cfg) and published < cfg.get("publicar_por_directo", 2):
+            if publisher.enabled(cfg) and not use_ai:
+                status = "⏸️ No publicado: sin la nota de la IA no publico nada solo\n"
+            elif publisher.enabled(cfg) and published < cfg.get("publicar_por_directo", 2):
                 try:
                     when = publisher.publish(final, post_text, state, cfg)
                     if when:
