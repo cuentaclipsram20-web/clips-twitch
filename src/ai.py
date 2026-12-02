@@ -141,8 +141,16 @@ Puntúa del 1 al 10 según lo "dopamínico" que es:
 - 1-5: no pasa nada, conversación sin remate, solo se entiende viendo el directo.
 Elige también el tramo que mejor funciona (corta el tiempo muerto del principio y deja 1-2 s después del remate). Entre 8 y 59 segundos.
 
+Revisa también, con mucho cuidado y fotograma a fotograma, si hay algo que podría hacer que TikTok retire el vídeo o dé un strike a la cuenta:
+- desnudos, pezones, genitales, contenido sexual o muy sugerente, ropa interior o lencería, también de personajes de videojuegos, dibujos o skins;
+- violencia o sangre muy explícita, autolesiones, armas apuntando a personas reales;
+- insultos graves, odio o acoso a alguien, drogas;
+- datos personales en pantalla (teléfonos, direcciones, DNI);
+- música con derechos sonando fuerte.
+En caso de duda, márcalo: es mejor descartar un clip bueno que perder la cuenta.
+
 Responde SOLO con JSON:
-{{"puntuacion": 1-10, "que_pasa": "qué ocurre en una frase", "motivo": "por qué engancha o no, breve", "inicio": segundo, "fin": segundo}}"""
+{{"puntuacion": 1-10, "que_pasa": "qué ocurre en una frase", "motivo": "por qué engancha o no, breve", "inicio": segundo, "fin": segundo, "riesgo": "vacío si no hay nada; si lo hay, qué es en pocas palabras"}}"""
 
 
 HOOK = """Escribe el GANCHO para un clip vertical de {streamer} que se mostrará en grande los primeros 3 segundos y servirá de portada.

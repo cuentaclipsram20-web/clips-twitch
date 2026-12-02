@@ -48,28 +48,62 @@ def upload(path):
     return pre["publicUrl"]
 
 
-def next_slot(state, cfg):
-    """Siguiente hueco libre: como pronto ahora + 10 min, y separado del anterior."""
-    gap = timedelta(hours=float(cfg.get("horas_entre_publicaciones", 2)))
-    now = datetime.now(timezone.utc) + timedelta(minutes=10)
-    last = state.get("ultima_publicacion")
-    slot = now if not last else max(now, datetime.fromisoformat(last) + gap)
-    # no publicar de madrugada (de 2:00 a 9:00 hora de España): se pasa a las 9:00
-    local = slot.astimezone(ZoneInfo(TZ))
-    if 2 <= local.hour < 9:
-        local = local.replace(hour=9, minute=0, second=0, microsecond=0)
-        slot = local.astimezone(timezone.utc)
-    return slot
+def _cola(state):
+    """Horas (UTC) ya programadas. Se guardan las de las últimas 24 h para el límite diario."""
+    now = datetime.now(timezone.utc)
+    times = sorted(datetime.fromisoformat(t) for t in state.get("cola", []))
+    times = [t for t in times if t > now - timedelta(hours=24)]
+    state["cola"] = [t.isoformat() for t in times]
+    return times
 
 
-def publish(path, caption, state, cfg):
-    """Sube el vídeo y lo programa en TikTok. Devuelve la hora (España) o None si la cola está llena."""
-    slot = next_slot(state, cfg)
-    if slot - datetime.now(timezone.utc) > timedelta(hours=float(cfg.get("cola_maxima_horas", 36))):
-        return None
+def _allowed(t, cfg):
+    start, end = cfg.get("sin_publicar_entre", [2, 9])
+    h = t.astimezone(ZoneInfo(TZ)).hour
+    return not (start <= h < end)
+
+
+def _cap_ok(t, taken, cap):
+    day = timedelta(hours=24)
+    return (sum(t - day < x <= t for x in taken) < cap) and (sum(t <= x < t + day for x in taken) < cap)
+
+
+def plan_slots(state, cfg, n, deadline):
+    """Busca n huecos antes de `deadline`, entre las publicaciones que ya hay.
+
+    Primero prueba con la separación normal; si no caben todos, la va acortando
+    (intercalándose entre lo ya programado) hasta la mínima. Devuelve las horas
+    ordenadas de antes a después (pueden ser menos de n si no caben).
+    """
+    if n <= 0:
+        return []
+    now = datetime.now(timezone.utc)
+    existing = _cola(state)
+    start = now + timedelta(minutes=10)
+    base = int(cfg.get("separacion_minutos", 60))
+    minimum = int(cfg.get("separacion_minima_minutos", 20))
+    cap = int(cfg.get("max_publicaciones_dia", 15))
+    gaps = sorted({base, *[g for g in (45, 30, 20, 15) if minimum <= g < base], minimum}, reverse=True)
+    best = []
+    for gap in gaps:
+        step, placed, t = timedelta(minutes=gap), [], start
+        while t <= deadline and len(placed) < n:
+            taken = existing + placed
+            if _allowed(t, cfg) and all(abs(t - x) >= step for x in taken) and _cap_ok(t, taken, cap):
+                placed.append(t)
+                t += step
+            else:
+                t += timedelta(minutes=5)
+        if len(placed) > len(best):
+            best = placed
+        if len(placed) == n:
+            break
+    return best
+
+
+def schedule_at(url, caption, state, slot):
     account = state.get("zernio_tiktok_id") or tiktok_account()
     state["zernio_tiktok_id"] = account
-    url = upload(path)
     local = slot.astimezone(ZoneInfo(TZ))
     body = {
         "content": caption[:2200],
@@ -87,5 +121,11 @@ def publish(path, caption, state, cfg):
         },
     }
     _check(requests.post(f"{API}/posts", headers=_h(), json=body, timeout=60), "publicar")
-    state["ultima_publicacion"] = slot.isoformat()
+    state.setdefault("cola", []).append(slot.isoformat())
     return local
+
+
+def schedule(url, caption, state, cfg):
+    """Programa un vídeo ya subido en el primer hueco de las próximas 24 h (lo usan las aprobaciones)."""
+    slots = plan_slots(state, cfg, 1, datetime.now(timezone.utc) + timedelta(hours=24))
+    return schedule_at(url, caption, state, slots[0]) if slots else None

@@ -9,6 +9,7 @@ import os
 import shutil
 import sys
 import traceback
+import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -106,14 +107,53 @@ def check():
         else:
             print(f"Prueba: no encuentro VOD de '{test}'")
 
+    try:
+        approvals(state, cfg)
+    except Exception:
+        traceback.print_exc()
     save_state(state)
     set_output("work", "true" if pending else "false")
+
+
+def approvals(state, cfg):
+    """Mira si has pulsado ✅ o ❌ en Telegram y programa o descarta esos clips."""
+    pend = state.get("pendientes") or {}
+    if not pend or not state.get("telegram_chat_id") or not os.environ.get("TELEGRAM_BOT_TOKEN"):
+        return
+    tg = Telegram(os.environ["TELEGRAM_BOT_TOKEN"], state["telegram_chat_id"])
+    presses, state["tg_offset"] = tg.button_presses(state.get("tg_offset"))
+    for cq in presses:
+        msg = cq.get("message") or {}
+        if msg.get("chat", {}).get("id") != state["telegram_chat_id"]:
+            continue
+        action, _, pid = (cq.get("data") or "").partition(":")
+        item = pend.pop(pid, None)
+        if not item:
+            tg.answer(cq["id"], "Este clip ya no está pendiente")
+            continue
+        if action == "ok":
+            try:
+                when = publisher.schedule(item["url"], item["caption"], state, cfg)
+                note = (f"✅ Programado en TikTok: {when.strftime('%d/%m %H:%M')}" if when
+                        else "⏸️ La cola de TikTok está llena, no lo he programado")
+            except Exception as e:
+                traceback.print_exc()
+                note = f"⚠️ No se ha podido programar ({str(e)[:120]}). Súbelo a mano desde aquí."
+        else:
+            note = "❌ Descartado, no se publicará"
+        print(note)
+        tg.answer(cq["id"], note[:190])
+        tg.remove_buttons(msg["chat"]["id"], msg["message_id"], note)
+    # los que lleven más de 2 días sin respuesta se descartan
+    limit = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for pid in [k for k, v in pend.items() if v.get("creado", "") < limit]:
+        pend.pop(pid)
+    state["pendientes"] = pend
 
 
 def process_job(job, cfg, tw, tg, state):
     login = job["login"]
     scfg = next((s for s in cfg["streamers"] if s["login"].lower() == login), {})
-    max_clips = cfg.get("max_clips_por_stream", 6)
     max_dur = cfg.get("duracion_max", 59)
     min_score = cfg.get("puntuacion_minima", 7)
     use_ai = ai.enabled()
@@ -136,7 +176,7 @@ def process_job(job, cfg, tw, tg, state):
     samples = sample_chat(vod["id"], vod_dur) if vod_ok and cfg.get("usar_chat", True) else []
     print(f"Chat: {len(samples)} muestras")
     peaks = moments.chat_peaks(samples, cfg["keywords"], n=cfg.get("picos_chat", 6))
-    cands = moments.candidates(clips, peaks, cfg.get("candidatos", 20) if use_ai else max_clips)
+    cands = moments.candidates(clips, peaks, cfg.get("candidatos", 20) if use_ai else int(cfg.get("max_por_directo", 6)))
     game = job.get("game", "")
 
     hours = f"{vod_dur // 3600}h{vod_dur % 3600 // 60:02d}" if vod_dur else ""
@@ -148,7 +188,6 @@ def process_job(job, cfg, tw, tg, state):
 
     work = OUT / f"{login}-{job['ended_at'][:10]}"
     work.mkdir(parents=True, exist_ok=True)
-    stream_cam = scfg.get("facecam")
 
     # 1) Descargar, transcribir y puntuar cada candidato
     scored = []
@@ -166,11 +205,15 @@ def process_job(job, cfg, tw, tg, state):
                 t0 = m["start"]
             _, _, dur = render.probe(raw)
             m.update(raw=raw, dur=dur)
+            try:
+                m["faces"] = render.detect_faces(raw)
+            except Exception:
+                m["faces"] = None
             m["words"] = render.transcribe(raw, cfg.get("idioma", "es"), cfg.get("modelo_whisper", "small")) \
                 if cfg.get("subtitulos", True) or use_ai else []
             j = None
             if use_ai:
-                m["frames"] = render.frames(raw, 6, work)
+                m["frames"] = render.frames(raw, int(cfg.get("fotogramas_ia", 10)), work)
                 chat = moments.chat_near(samples, t0, t0 + dur)
                 try:
                     j = ai.judge(cfg.get("modelo_juez", "claude-haiku-5-5"), login, game, m["title"],
@@ -181,6 +224,7 @@ def process_job(job, cfg, tw, tg, state):
                     use_ai = False
             if j:
                 print(f"Candidato {i}: {j['puntuacion']}/10 · {j.get('que_pasa', '')}")
+                m["riesgo"] = str(j.get("riesgo") or "").strip()
                 m.update(score=j["puntuacion"], que_pasa=j.get("que_pasa", ""), motivo=j.get("motivo", ""),
                          start=float(j.get("inicio", 0)), end=float(j.get("fin", dur)))
             else:
@@ -191,17 +235,29 @@ def process_job(job, cfg, tw, tg, state):
         except Exception:
             traceback.print_exc()
 
+    per_stream = int(cfg.get("max_por_directo", 6))
     if use_ai:
-        best = sorted([m for m in scored if m["score"] >= min_score], key=lambda m: m["score"], reverse=True)
+        good = sorted([m for m in scored if m["score"] >= min_score], key=lambda m: m["score"], reverse=True)
+        # máximo N por directo, salvo los 10/10, que entran siempre
+        best = good[:per_stream] + [m for m in good[per_stream:] if m["score"] >= 10]
     else:
-        best = sorted(scored, key=lambda m: m["views"], reverse=True)
-    best = best[:max_clips]
+        best = sorted(scored, key=lambda m: m["views"], reverse=True)[:per_stream]
     if not best:
         tg.text(f"😐 Ningún momento de {login} llega al {min_score}/10. Hoy no hay clips buenos.")
         return
 
+    # Cámara del streamer: se decide mirando todos los clips del directo a la vez
+    cams = state.setdefault("camaras", {})
+    if scfg.get("facecam"):
+        cam = {"kind": "cam", "box": scfg["facecam"], "pos": None}
+    else:
+        cam = render.stream_facecam([m.get("faces") for m in scored], cams.get(login))
+        if cam:
+            cams[login] = cam
+    print(f"Cámara del directo: {cam}")
+
     # 2) Montar los mejores con gancho, cámara arriba y gameplay abajo
-    published = 0
+    ready = []
     for i, m in enumerate(best, 1):
         try:
             hk = None
@@ -213,11 +269,14 @@ def process_job(job, cfg, tw, tg, state):
                     print(f"No he podido escribir el gancho con IA: {e}")
             if not hk:
                 hk = {"gancho": ai.fallback_hook(m["title"]), "descripcion": m["title"], "hashtags": []}
-            if stream_cam:
-                layout = ("cam", stream_cam)
-            else:
-                layout = render.detect_facecam(m["raw"])
-                print(f"Cámara detectada: {layout}")
+            clip_cam = cam
+            faces = m.get("faces") or {}
+            # si en este clip el streamer sale a pantalla completa (Just Chatting), se usa eso
+            if faces.get("groups") and max(g[2] for g in faces["groups"]) > 0.14:
+                clip_cam = render.clip_facecam(faces)
+            elif not clip_cam:
+                clip_cam = render.clip_facecam(faces)
+            layout = render.layout_for(clip_cam)
             words = [(s - m["start"], e - m["start"], w) for s, e, w in m["words"]
                      if s >= m["start"] and e <= m["end"]]
             ass = work / f"{login}_{i:02d}.ass"
@@ -233,30 +292,74 @@ def process_job(job, cfg, tw, tg, state):
                 final = small
             tags = " ".join(dict.fromkeys("#" + t.lstrip("#").replace(" ", "").lower() for t in
                             [login, "twitch", "clips"] + hk.get("hashtags", []) + cfg.get("hashtags", [])))
-            score = f"⭐ {m['score']:.0f}/10 · {m['motivo']}\n" if use_ai else f"👀 {m['views']} visitas\n"
-            post_text = f"{hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}".strip()
-            status = ""
-            if publisher.enabled(cfg) and not use_ai:
-                status = "⏸️ No publicado: sin la nota de la IA no publico nada solo\n"
-            elif publisher.enabled(cfg) and published < cfg.get("publicar_por_directo", 2):
-                try:
-                    when = publisher.publish(final, post_text, state, cfg)
-                    if when:
-                        published += 1
-                        status = f"📅 Programado en TikTok: {when.strftime('%d/%m %H:%M')}\n"
-                    else:
-                        status = "⏸️ No publicado: la cola de TikTok está llena\n"
-                except Exception as e:
-                    traceback.print_exc()
-                    status = f"⚠️ No se ha podido publicar en TikTok: {str(e)[:150]}\n"
-                print(status.strip())
-            if cfg.get("enviar_telegram", True):
-                tg.video(final, f"🎬 {post_text}\n\n{status}{score}🔗 {m['source']}")
-            elif status:
-                tg.text(f"🎬 {login}: {hk.get('gancho', '')}\n{status}")
+            m["final"] = final
+            m["post_text"] = f"{hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}".strip()
+            m["score_line"] = f"⭐ {m['score']:g}/10 · {m['motivo']}\n" if use_ai else f"👀 {m['views']} visitas\n"
+            ready.append(m)
         except Exception:
             traceback.print_exc()
             tg.text(f"⚠️ No he podido montar el clip {i} de {login}")
+
+    # 3) Programar en TikTok: de mejor a peor, en las 24 h siguientes al final del directo
+    status = {id(m): "" for m in ready}
+    buttons = {}
+    for m in ready:
+        if m.get("riesgo"):
+            status[id(m)] += f"🚩 Ojo, la IA avisa de: {m['riesgo']}\n"
+    if publisher.enabled(cfg):
+        if not use_ai:
+            for m in ready:
+                status[id(m)] += "⏸️ No publicado: sin la nota de la IA no publico nada solo\n"
+        else:
+            approve = cfg.get("aprobar_antes", False)
+            to_publish = []
+            for m in ready:
+                if approve:
+                    to_publish.append(m)  # todos pasan por tus botones
+                elif m.get("riesgo"):
+                    status[id(m)] += "🚫 No se publica por precaución (aviso de la IA)\n"
+                else:
+                    to_publish.append(m)
+            if approve:
+                for m in to_publish:
+                    try:
+                        url = publisher.upload(m["final"])
+                        pid = uuid.uuid4().hex[:10]
+                        state.setdefault("pendientes", {})[pid] = {
+                            "url": url, "caption": m["post_text"], "login": login, "creado": now_iso()}
+                        buttons[id(m)] = [{"text": "✅ Publicar", "callback_data": f"ok:{pid}"},
+                                          {"text": "❌ Descartar", "callback_data": f"no:{pid}"}]
+                        status[id(m)] += "👀 Pendiente de tu aprobación: pulsa un botón\n"
+                    except Exception as e:
+                        traceback.print_exc()
+                        status[id(m)] += f"⚠️ No se ha podido preparar para TikTok: {str(e)[:150]}\n"
+            else:
+                ended = datetime.fromisoformat(job["ended_at"].replace("Z", "+00:00"))
+                now = datetime.now(timezone.utc)
+                hours = float(cfg.get("plazo_horas", 24))
+                deadline = ended + timedelta(hours=hours)
+                if deadline < now + timedelta(hours=1):  # directos antiguos (pruebas)
+                    deadline = now + timedelta(hours=hours)
+                slots = publisher.plan_slots(state, cfg, len(to_publish), deadline)
+                print(f"Huecos para {len(to_publish)} clips: {[t.isoformat() for t in slots]}")
+                for m, slot in zip(to_publish, slots):  # el mejor se queda el primer hueco
+                    try:
+                        when = publisher.schedule_at(publisher.upload(m["final"]), m["post_text"], state, slot)
+                        status[id(m)] += f"📅 Programado en TikTok: {when.strftime('%d/%m %H:%M')}\n"
+                    except Exception as e:
+                        traceback.print_exc()
+                        status[id(m)] += f"⚠️ No se ha podido programar: {str(e)[:150]}\n"
+                for m in to_publish[len(slots):]:
+                    status[id(m)] += "⏸️ No cabe en las próximas 24 h (cola de TikTok llena)\n"
+            save_state(state)
+
+    for m in ready:
+        st = status[id(m)]
+        print(st.strip())
+        if cfg.get("enviar_telegram", True) or id(m) in buttons:
+            tg.video(m["final"], f"🎬 {m['post_text']}\n\n{st}{m['score_line']}🔗 {m['source']}", buttons.get(id(m)))
+        elif st:
+            tg.text(f"🎬 {login}: {m['post_text'][:80]}\n{st}")
 
 
 def process():

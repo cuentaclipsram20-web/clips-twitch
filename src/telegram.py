@@ -1,4 +1,6 @@
 """Envío de avisos y vídeos al móvil con un bot de Telegram."""
+import json
+
 import requests
 
 
@@ -25,14 +27,34 @@ class Telegram:
             timeout=30,
         )
 
-    def video(self, path, caption):
+    def video(self, path, caption, buttons=None):
+        data = {"chat_id": self.chat_id, "caption": caption[:1000], "supports_streaming": True}
+        if buttons:
+            data["reply_markup"] = json.dumps({"inline_keyboard": [buttons]})
         with open(path, "rb") as f:
-            r = requests.post(
-                f"{self.base}/sendVideo",
-                data={"chat_id": self.chat_id, "caption": caption[:1000], "supports_streaming": True},
-                files={"video": f},
-                timeout=300,
-            )
+            r = requests.post(f"{self.base}/sendVideo", data=data, files={"video": f}, timeout=300)
         if not r.ok:
             print("Telegram error:", r.text[:300])
         return r.ok
+
+    def button_presses(self, offset):
+        """Botones pulsados desde la última vez. Devuelve (lista, nuevo_offset)."""
+        r = requests.get(f"{self.base}/getUpdates", timeout=20,
+                         params={"offset": offset, "allowed_updates": json.dumps(["callback_query"])}).json()
+        presses, new_offset = [], offset
+        for upd in r.get("result", []):
+            new_offset = upd["update_id"] + 1
+            cq = upd.get("callback_query")
+            if cq:
+                presses.append(cq)
+        return presses, new_offset
+
+    def answer(self, callback_id, text):
+        requests.post(f"{self.base}/answerCallbackQuery", timeout=20,
+                      data={"callback_query_id": callback_id, "text": text})
+
+    def remove_buttons(self, chat_id, message_id, note):
+        requests.post(f"{self.base}/editMessageReplyMarkup", timeout=20,
+                      data={"chat_id": chat_id, "message_id": message_id, "reply_markup": json.dumps({})})
+        requests.post(f"{self.base}/sendMessage", timeout=20,
+                      data={"chat_id": chat_id, "text": note, "reply_to_message_id": message_id})

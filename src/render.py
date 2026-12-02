@@ -56,47 +56,100 @@ def frames(path, n, outdir, width=640):
     return out
 
 
-def detect_facecam(path, samples=14):
-    """Busca la cámara del streamer: la cara que sale siempre en el mismo sitio.
+def detect_faces(path, samples=16):
+    """Caras encontradas en `samples` fotogramas del clip.
 
-    Devuelve ("cam", [x, y, ancho, alto]) en fracciones, ("full", cx) si el
-    streamer ocupa casi toda la pantalla (Just Chatting) o (None, None).
+    Devuelve {"aspect": ancho/alto, "groups": [(cx, cy, fw, fh, apariciones)]}: cada
+    grupo es una cara que se queda quieta en el mismo sitio (la webcam lo hace;
+    las caras del juego suelen moverse).
     """
     import cv2
 
     cap = cv2.VideoCapture(str(path))
     total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)) or 1
     cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    dets, w, h = [], 1, 1
+    dets, w, h, seen = [], 16, 9, 0
     for i in range(samples):
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(total * (i + 0.5) / samples))
         ok, img = cap.read()
         if not ok:
             continue
+        seen += 1
         h, w = img.shape[:2]
         gray = cv2.equalizeHist(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
-        m = int(h * 0.06)
+        m = int(h * 0.05)
         for (x, y, fw, fh) in cascade.detectMultiScale(gray, 1.1, 6, minSize=(m, m)):
             dets.append(((x + fw / 2) / w, (y + fh / 2) / h, fw / w, fh / h))
     cap.release()
-    if not dets:
-        return None, None
-    # La cámara es estática: nos quedamos con la posición que más se repite.
-    best = max(dets, key=lambda d: sum(abs(d[0] - o[0]) < 0.04 and abs(d[1] - o[1]) < 0.06 for o in dets))
-    group = [o for o in dets if abs(best[0] - o[0]) < 0.04 and abs(best[1] - o[1]) < 0.06]
-    if len(group) < max(3, samples * 0.3):
-        return None, None
-    cx = sorted(o[0] for o in group)[len(group) // 2]
-    cy = sorted(o[1] for o in group)[len(group) // 2]
-    fw = sorted(o[2] for o in group)[len(group) // 2]
-    fh = sorted(o[3] for o in group)[len(group) // 2]
+    groups, used = [], set()
+    for i, d in enumerate(sorted(dets, key=lambda d: -sum(_near(d, o) for o in dets))):
+        if i in used:
+            continue
+        g = [o for o in dets if _near(d, o)]
+        if len(g) < max(3, seen * 0.3):
+            continue
+        med = [sorted(o[k] for o in g)[len(g) // 2] for k in range(4)]
+        if any(_near(med, gg) for gg in groups):
+            continue
+        groups.append((*med, len(g)))
+    return {"aspect": w / h, "groups": groups}
+
+
+def _near(a, b, dx=0.04, dy=0.06):
+    return abs(a[0] - b[0]) < dx and abs(a[1] - b[1]) < dy
+
+
+def _edge_bonus(g):
+    """Las webcams suelen ir en esquinas o bordes; las caras del juego, en el centro."""
+    return max(abs(g[0] - 0.5), abs(g[1] - 0.5))
+
+
+def stream_facecam(faces_per_clip, memory=None):
+    """Elige la webcam mirando TODOS los clips del directo a la vez.
+
+    La webcam está en el mismo sitio en casi todos los clips; una cara del juego
+    aparece en uno o dos. Gana la posición que se repite en más clips; si empatan,
+    la que está más pegada a un borde. `memory` es la última cámara buena conocida.
+    """
+    clips = [f for f in faces_per_clip if f]
+    cands = [g for f in clips for g in f["groups"]]
+    if not cands:
+        return memory
+
+    def support(g):
+        return sum(any(_near(g, o, 0.05, 0.07) for o in f["groups"]) for f in clips)
+
+    best = max(cands, key=lambda g: (support(g), _edge_bonus(g) + (0.5 if memory and memory.get("pos")
+                                                                   and _near(g, memory["pos"], 0.05, 0.07) else 0)))
+    if support(best) < max(2, 0.3 * len(clips)) and len(clips) >= 3:
+        return memory
+    aspect = next((f["aspect"] for f in clips), 16 / 9)
+    return _layout_from(best, aspect)
+
+
+def clip_facecam(faces):
+    """Cuando no hay información del directo: la cara fija del clip más pegada a un borde."""
+    if not faces or not faces["groups"]:
+        return None
+    best = max(faces["groups"], key=lambda g: (g[4], _edge_bonus(g)))
+    return _layout_from(best, faces["aspect"])
+
+
+def _layout_from(g, aspect):
+    cx, cy, fw, fh = g[:4]
     if fw > 0.14:
-        return "full", float(cx)
+        return {"kind": "full", "cx": float(cx), "pos": [float(cx), float(cy)]}
     box_w = min(fw * 2.5, 1.0)
-    box_h = min(box_w * (w / h) * TOP_H / W, 1.0)
+    box_h = min(box_w * aspect * TOP_H / W, 1.0)
     x0 = min(max(cx - box_w / 2, 0), 1 - box_w)
     y0 = min(max(cy + 0.15 * fh - box_h / 2, 0), 1 - box_h)
-    return "cam", [round(float(v), 4) for v in (x0, y0, box_w, box_h)]
+    return {"kind": "cam", "box": [round(float(v), 4) for v in (x0, y0, box_w, box_h)], "pos": [float(cx), float(cy)]}
+
+
+def layout_for(cam):
+    if not cam:
+        return (None, None)
+    return ("cam", cam["box"]) if cam["kind"] == "cam" else ("full", cam["cx"])
 
 
 def _ts(t):
