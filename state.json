@@ -2,7 +2,10 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false
+      "live": true,
+      "started_at": "2026-12-02T17:26:01Z",
+      "user_id": "90075649",
+      "game": "Grand Theft Auto VI"
     },
     "auronplay": {
       "live": false,
@@ -17,8 +20,8 @@
       "game": "Grand Theft Auto VI"
     },
     "rubius": {
-      "live": false,
-      "started_at": "2026-12-01T17:47:47Z",
+      "live": true,
+      "started_at": "2026-12-02T17:12:05Z",
       "user_id": "39276140",
       "game": "Grand Theft Auto VI"
     },
@@ -26,7 +29,7 @@
       "live": true,
       "started_at": "2026-12-02T10:48:42Z",
       "user_id": "182714869",
-      "game": "Rocket League"
+      "game": "$cam With Your Friends"
     }
   },
   "telegram_chat_id": 1378982904,
