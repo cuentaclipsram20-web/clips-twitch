@@ -15,17 +15,21 @@ streamers:
 candidatos: 20            # cuántos clips de espectadores revisa la IA por directo
 picos_chat: 6             # momentos extra sacados del chat (sin clip de espectadores)
 puntuacion_minima: 7      # solo te llegan los que la IA puntúa con 7/10 o más
-max_clips_por_stream: 6   # máximo de clips que te llegan por directo
-modelo_gemini: gemini-flash-lite-latest  # IA gratuita de Google (secreto GEMINI_API_KEY)
+modelo_gemini: gemini-flash-lite-latest  # IA gratuita de Google (el Flash normal suele estar saturado)
 # Si algún día usas Claude (de pago, secreto ANTHROPIC_API_KEY):
 modelo_juez: claude-haiku-5-5
 modelo_ganchos: claude-sonnet-5-5
 
 # Publicación automática en TikTok (a través de zernio.com, secreto ZERNIO_API_KEY)
 publicar_tiktok: true
-publicar_por_directo: 2         # los mejores N clips de cada directo se publican solos
-horas_entre_publicaciones: 2    # separación mínima entre publicaciones
-cola_maxima_horas: 36           # si ya hay publicaciones programadas para más allá, no se añaden más
+aprobar_antes: false            # true = te pide confirmación en Telegram (✅ / ❌); false = la IA decide sola
+max_por_directo: 6              # máximo de clips por directo (los 10/10 se publican siempre, aunque pasen de 6)
+plazo_horas: 24                 # todos los clips de un directo se publican antes de que pasen estas horas
+separacion_minutos: 60          # separación normal entre publicaciones
+separacion_minima_minutos: 20   # si hay mucha cola se acorta, como mucho hasta aquí
+max_publicaciones_dia: 15       # límite de TikTok por cuenta en 24 h
+sin_publicar_entre: [2, 9]      # no publicar de madrugada (hora de España)
+fotogramas_ia: 10               # fotogramas que mira la IA de cada clip (más = revisa mejor)
 enviar_telegram: true           # seguir recibiendo los clips en Telegram (para verlos)
 
 # Montaje
