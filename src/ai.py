@@ -45,27 +45,30 @@ def _call_gemini(content, max_tokens):
             parts.append({"text": c["text"]})
         else:
             parts.append({"inline_data": {"mime_type": "image/jpeg", "data": c["source"]["data"]}})
-    model = os.environ.get("GEMINI_MODEL", "").strip() or GEMINI_MODEL
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": max_tokens * 4}}
-    for attempt in range(6):
-        print(f"Preguntando a Gemini ({model})...", flush=True)
-        r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
-                          json=body, timeout=90)
-        if r.status_code in (429, 503):  # límite del plan gratuito: esperar y reintentar
-            wait = 15 * (attempt + 1)
-            print(f"Gemini {r.status_code}: {r.text[:200]} -> espero {wait}s", flush=True)
-            if attempt >= 3:
+    primary = os.environ.get("GEMINI_MODEL", "").strip() or GEMINI_MODEL
+    # Si el modelo principal está saturado, se prueba con el Lite (suele tener menos demanda).
+    for model in dict.fromkeys([primary, "gemini-flash-lite-latest"]):
+        for attempt in range(3):
+            print(f"Preguntando a Gemini ({model})...", flush=True)
+            r = requests.post(GEMINI.format(model=model), params={"key": _key("GEMINI_API_KEY")},
+                              json=body, timeout=90)
+            if r.status_code in (429, 500, 503):
+                wait = 10 * (attempt + 1)
+                print(f"Gemini {r.status_code}: {r.text[:160]} -> espero {wait}s", flush=True)
+                time.sleep(wait)
+                continue
+            if r.status_code == 404:
+                print(f"Gemini: el modelo {model} no existe, pruebo otro", flush=True)
                 break
-            time.sleep(wait)
-            continue
-        if not r.ok:
-            raise RuntimeError(f"API de Gemini: {r.status_code} {r.text[:300]}")
-        cand = r.json()["candidates"][0]
-        text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
-        time.sleep(4)  # no pasar de ~15 peticiones por minuto
-        return _parse(text)
-    raise RuntimeError("API de Gemini: límite del plan gratuito alcanzado")
+            if not r.ok:
+                raise RuntimeError(f"API de Gemini: {r.status_code} {r.text[:300]}")
+            cand = r.json()["candidates"][0]
+            text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+            time.sleep(4)  # no pasar de ~15 peticiones por minuto
+            return _parse(text)
+    raise RuntimeError("API de Gemini saturada o sin cuota ahora mismo")
 
 
 def _call(model, content, max_tokens=600):

@@ -18,6 +18,7 @@ sys.stdout.reconfigure(line_buffering=True)  # que el registro de GitHub se vea 
 
 import ai
 import moments
+import publisher
 import render
 from telegram import Telegram
 from twitch_api import Twitch, parse_duration, sample_chat
@@ -109,7 +110,7 @@ def check():
     set_output("work", "true" if pending else "false")
 
 
-def process_job(job, cfg, tw, tg):
+def process_job(job, cfg, tw, tg, state):
     login = job["login"]
     scfg = next((s for s in cfg["streamers"] if s["login"].lower() == login), {})
     max_clips = cfg.get("max_clips_por_stream", 6)
@@ -200,6 +201,7 @@ def process_job(job, cfg, tw, tg):
         return
 
     # 2) Montar los mejores con gancho, cámara arriba y gameplay abajo
+    published = 0
     for i, m in enumerate(best, 1):
         try:
             hk = None
@@ -232,8 +234,24 @@ def process_job(job, cfg, tw, tg):
             tags = " ".join(dict.fromkeys("#" + t.lstrip("#").replace(" ", "").lower() for t in
                             [login, "twitch", "clips"] + hk.get("hashtags", []) + cfg.get("hashtags", [])))
             score = f"⭐ {m['score']:.0f}/10 · {m['motivo']}\n" if use_ai else f"👀 {m['views']} visitas\n"
-            tg.video(final, f"🎬 {hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}\n\n"
-                            f"{score}🔗 {m['source']}")
+            post_text = f"{hk.get('gancho', '')}\n\n{hk.get('descripcion', '')}\n\n{tags}".strip()
+            status = ""
+            if publisher.enabled(cfg) and published < cfg.get("publicar_por_directo", 2):
+                try:
+                    when = publisher.publish(final, post_text, state, cfg)
+                    if when:
+                        published += 1
+                        status = f"📅 Programado en TikTok: {when.strftime('%d/%m %H:%M')}\n"
+                    else:
+                        status = "⏸️ No publicado: la cola de TikTok está llena\n"
+                except Exception as e:
+                    traceback.print_exc()
+                    status = f"⚠️ No se ha podido publicar en TikTok: {str(e)[:150]}\n"
+                print(status.strip())
+            if cfg.get("enviar_telegram", True):
+                tg.video(final, f"🎬 {post_text}\n\n{status}{score}🔗 {m['source']}")
+            elif status:
+                tg.text(f"🎬 {login}: {hk.get('gancho', '')}\n{status}")
         except Exception:
             traceback.print_exc()
             tg.text(f"⚠️ No he podido montar el clip {i} de {login}")
@@ -250,7 +268,7 @@ def process():
     remaining = []
     for job in pending:
         try:
-            process_job(job, cfg, tw, tg)
+            process_job(job, cfg, tw, tg, state)
         except Exception:
             traceback.print_exc()
             job["attempts"] = job.get("attempts", 0) + 1
