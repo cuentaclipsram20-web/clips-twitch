@@ -16,7 +16,7 @@ candidatos: 20            # cuántos clips de espectadores revisa la IA por dire
 picos_chat: 6             # momentos extra sacados del chat (sin clip de espectadores)
 puntuacion_minima: 7      # solo te llegan los que la IA puntúa con 7/10 o más
 max_clips_por_stream: 6   # máximo de clips que te llegan por directo
-modelo_gemini: gemini-flash-latest  # IA gratuita de Google (secreto GEMINI_API_KEY)
+modelo_gemini: gemini-flash-lite-latest  # IA gratuita de Google (secreto GEMINI_API_KEY)
 # Si algún día usas Claude (de pago, secreto ANTHROPIC_API_KEY):
 modelo_juez: claude-haiku-5-5
 modelo_ganchos: claude-sonnet-5-5
