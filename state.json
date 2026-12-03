@@ -2,10 +2,10 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-02T17:26:01Z",
+      "live": true,
+      "started_at": "2026-12-03T17:05:51Z",
       "user_id": "90075649",
-      "game": "Grand Theft Auto VI"
+      "game": "Just Chatting"
     },
     "auronplay": {
       "live": false,
