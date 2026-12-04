@@ -14,8 +14,8 @@
       "game": "Grand Theft Auto VI"
     },
     "thegrefg": {
-      "live": false,
-      "started_at": "2026-12-03T00:37:46Z",
+      "live": true,
+      "started_at": "2026-12-03T23:30:40Z",
       "user_id": "48878319",
       "game": "Grand Theft Auto VI"
     },
@@ -29,7 +29,7 @@
       "live": true,
       "started_at": "2026-12-02T10:48:42Z",
       "user_id": "182714869",
-      "game": "Just Chatting"
+      "game": "Wii Party"
     }
   },
   "telegram_chat_id": 1378982904,
