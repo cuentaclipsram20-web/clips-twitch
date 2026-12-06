@@ -2,8 +2,8 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-05T18:15:30Z",
+      "live": true,
+      "started_at": "2026-12-06T18:02:32Z",
       "user_id": "90075649",
       "game": "Grand Theft Auto VI"
     },
@@ -14,16 +14,16 @@
       "game": "Just Chatting"
     },
     "thegrefg": {
-      "live": false,
-      "started_at": "2026-12-05T16:08:36Z",
+      "live": true,
+      "started_at": "2026-12-06T17:53:12Z",
       "user_id": "48878319",
-      "game": "Fortnite"
+      "game": "Just Chatting"
     },
     "rubius": {
-      "live": false,
-      "started_at": "2026-12-05T16:20:27Z",
+      "live": true,
+      "started_at": "2026-12-06T17:51:58Z",
       "user_id": "39276140",
-      "game": "Fortnite"
+      "game": "Just Chatting"
     },
     "peereira7": {
       "live": false,
