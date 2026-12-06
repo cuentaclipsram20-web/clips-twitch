@@ -8,22 +8,22 @@
       "game": "Grand Theft Auto VI"
     },
     "auronplay": {
-      "live": true,
+      "live": false,
       "started_at": "2026-12-06T17:13:39Z",
       "user_id": "459331509",
       "game": "Grand Theft Auto VI"
     },
     "thegrefg": {
       "live": true,
-      "started_at": "2026-12-06T17:53:12Z",
+      "started_at": "2026-12-06T21:10:09Z",
       "user_id": "48878319",
-      "game": "Fortnite"
+      "game": "Always On"
     },
     "rubius": {
       "live": true,
       "started_at": "2026-12-06T17:51:58Z",
       "user_id": "39276140",
-      "game": "Fortnite"
+      "game": "Quadrillion Carrots"
     },
     "peereira7": {
       "live": false,
@@ -73,6 +73,19 @@
       "pos": [
         0.11354166666666667,
         0.12314814814814815
+      ]
+    },
+    "auronplay": {
+      "kind": "cam",
+      "box": [
+        0.3995,
+        0.3812,
+        0.2578,
+        0.3259
+      ],
+      "pos": [
+        0.5283854166666667,
+        0.5166666666666667
       ]
     }
   },
