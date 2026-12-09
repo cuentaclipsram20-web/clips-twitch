@@ -2,10 +2,10 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-08T16:35:03Z",
+      "live": true,
+      "started_at": "2026-12-09T15:47:23Z",
       "user_id": "90075649",
-      "game": "Grand Theft Auto VI"
+      "game": "Split Fiction"
     },
     "auronplay": {
       "live": false,
@@ -26,10 +26,13 @@
       "game": "Just Chatting"
     },
     "peereira7": {
-      "live": false,
-      "started_at": "2026-12-08T16:51:55Z",
+      "live": true,
+      "started_at": "2026-12-09T15:30:35Z",
       "user_id": "182714869",
-      "game": "Among Us"
+      "game": "Fortnite"
+    },
+    "elxokas": {
+      "live": false
     }
   },
   "telegram_chat_id": 1378982904,
