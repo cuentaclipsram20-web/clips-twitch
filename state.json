@@ -2,10 +2,10 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-09T15:47:23Z",
+      "live": true,
+      "started_at": "2026-12-10T22:32:11Z",
       "user_id": "90075649",
-      "game": "Split Fiction"
+      "game": "The Game Awards"
     },
     "auronplay": {
       "live": false,
