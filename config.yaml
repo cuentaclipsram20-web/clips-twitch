@@ -7,6 +7,7 @@ streamers:
   - login: rubius
   - login: peereira7
   - login: elxokas
+  - login: DjMaRiiO
   # La cámara se detecta sola. Si en algún streamer falla, puedes fijarla a mano
   # en fracciones de la pantalla [x, y, ancho, alto]. Ejemplo (cámara arriba a la izquierda):
   # - login: ibai
