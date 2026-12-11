@@ -2,10 +2,10 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-10T22:32:11Z",
+      "live": true,
+      "started_at": "2026-12-11T19:14:08Z",
       "user_id": "90075649",
-      "game": "The Game Awards"
+      "game": "Just Chatting"
     },
     "auronplay": {
       "live": false,
@@ -29,7 +29,7 @@
       "live": true,
       "started_at": "2026-12-11T15:42:19Z",
       "user_id": "182714869",
-      "game": "No Body No Problem!"
+      "game": "Rocket League"
     },
     "elxokas": {
       "live": true,
@@ -162,7 +162,7 @@
         "id": "38446500",
         "nombre": "REVENANT",
         "d": {
-          "2026-12-11": 4518
+          "2026-12-11": 4568
         },
         "juego": "Path of Exile 2"
       },
@@ -242,7 +242,7 @@
         "id": "488996078",
         "nombre": "Pepe",
         "d": {
-          "2026-12-11": 3939
+          "2026-12-11": 19084
         },
         "juego": "MARVEL Contest of Champions"
       },
@@ -396,7 +396,7 @@
         "d": {
           "2026-12-11": 683
         },
-        "juego": "Fortnite"
+        "juego": "Just Chatting"
       },
       "mictia00": {
         "id": "116706369",
@@ -468,7 +468,7 @@
         "d": {
           "2026-12-11": 461
         },
-        "juego": "IRL"
+        "juego": "Just Chatting"
       },
       "xamork": {
         "id": "66797699",
@@ -594,9 +594,9 @@
         "id": "182714869",
         "nombre": "Peereira7",
         "d": {
-          "2026-12-11": 8004
+          "2026-12-11": 8466
         },
-        "juego": "No Body No Problem!"
+        "juego": "Rocket League"
       },
       "vegetta777": {
         "id": "11355067",
@@ -626,9 +626,9 @@
         "id": "617021724",
         "nombre": "paache_",
         "d": {
-          "2026-12-11": 1612
+          "2026-12-11": 2080
         },
-        "juego": "No Body No Problem!"
+        "juego": "Rocket League"
       },
       "futbol_fantasy": {
         "id": "651152965",
@@ -658,7 +658,7 @@
         "id": "1304144214",
         "nombre": "bonmatti",
         "d": {
-          "2026-12-11": 973
+          "2026-12-11": 979
         },
         "juego": "Counter-Strike"
       },
@@ -690,7 +690,7 @@
         "id": "73456543",
         "nombre": "CAHOS_GAMING",
         "d": {
-          "2026-12-11": 579
+          "2026-12-11": 698
         },
         "juego": "Path of Exile 2"
       },
@@ -698,7 +698,7 @@
         "id": "203300412",
         "nombre": "Nemurf",
         "d": {
-          "2026-12-11": 707
+          "2026-12-11": 833
         },
         "juego": "Rocket League"
       },
@@ -746,7 +746,7 @@
         "id": "236681655",
         "nombre": "Cherry_Missa",
         "d": {
-          "2026-12-11": 452
+          "2026-12-11": 525
         },
         "juego": "Slots"
       },
@@ -764,7 +764,7 @@
         "d": {
           "2026-12-11": 439
         },
-        "juego": "Monster Hunter Wilds"
+        "juego": "Path of Exile 2"
       },
       "jeza1989": {
         "id": "521822000",
@@ -826,7 +826,7 @@
         "id": "72982747",
         "nombre": "PokerStarsEspanol",
         "d": {
-          "2026-12-11": 352
+          "2026-12-11": 382
         },
         "juego": "Poker"
       },
@@ -844,13 +844,13 @@
         "d": {
           "2026-12-11": 700
         },
-        "juego": "VALORANT"
+        "juego": "Overwatch"
       },
       "nikomfps": {
         "id": "157756109",
         "nombre": "NikoMfps",
         "d": {
-          "2026-12-11": 343
+          "2026-12-11": 356
         },
         "juego": "Counter-Strike"
       },
@@ -866,7 +866,7 @@
         "id": "582336589",
         "nombre": "CesGoD",
         "d": {
-          "2026-12-11": 902
+          "2026-12-11": 5493
         },
         "juego": "MARVEL Contest of Champions"
       },
@@ -898,7 +898,7 @@
         "id": "42351942",
         "nombre": "Nissaxter",
         "d": {
-          "2026-12-11": 2861
+          "2026-12-11": 3325
         },
         "juego": "League of Legends"
       },
@@ -906,7 +906,7 @@
         "id": "110405254",
         "nombre": "Carola",
         "d": {
-          "2026-12-11": 2282
+          "2026-12-11": 2814
         },
         "juego": "Just Chatting"
       },
@@ -914,7 +914,7 @@
         "id": "529626809",
         "nombre": "JuniorHealy",
         "d": {
-          "2026-12-11": 1964
+          "2026-12-11": 2126
         },
         "juego": "Just Chatting"
       },
@@ -938,7 +938,7 @@
         "id": "194395632",
         "nombre": "jpter78",
         "d": {
-          "2026-12-11": 956
+          "2026-12-11": 968
         },
         "juego": "Pokémon Community Game"
       },
@@ -962,7 +962,7 @@
         "id": "280408230",
         "nombre": "amablitz",
         "d": {
-          "2026-12-11": 809
+          "2026-12-11": 1153
         },
         "juego": "Fortnite"
       },
@@ -970,7 +970,7 @@
         "id": "452016586",
         "nombre": "sadicaz",
         "d": {
-          "2026-12-11": 796
+          "2026-12-11": 848
         },
         "juego": "Albion Online"
       },
@@ -978,9 +978,9 @@
         "id": "167100879",
         "nombre": "abby_",
         "d": {
-          "2026-12-11": 681
+          "2026-12-11": 880
         },
-        "juego": "Just Chatting"
+        "juego": "League of Legends"
       },
       "ilutvlive": {
         "id": "51264119",
@@ -994,7 +994,7 @@
         "id": "101373714",
         "nombre": "dilanzito",
         "d": {
-          "2026-12-11": 591
+          "2026-12-11": 726
         },
         "juego": "Rust"
       },
@@ -1010,7 +1010,7 @@
         "id": "522692765",
         "nombre": "Noni",
         "d": {
-          "2026-12-11": 569
+          "2026-12-11": 583
         },
         "juego": "The Sims 4"
       },
@@ -1050,7 +1050,7 @@
         "id": "827283493",
         "nombre": "anddriuu",
         "d": {
-          "2026-12-11": 435
+          "2026-12-11": 535
         },
         "juego": "Zenless Zone Zero"
       },
@@ -1058,7 +1058,7 @@
         "id": "213785141",
         "nombre": "Doble",
         "d": {
-          "2026-12-11": 403
+          "2026-12-11": 417
         },
         "juego": "Fortnite"
       },
@@ -1066,7 +1066,7 @@
         "id": "90627241",
         "nombre": "kunen_tv",
         "d": {
-          "2026-12-11": 375
+          "2026-12-11": 461
         },
         "juego": "World of Warcraft"
       },
@@ -1074,7 +1074,7 @@
         "id": "161126250",
         "nombre": "byzontt",
         "d": {
-          "2026-12-11": 373
+          "2026-12-11": 474
         },
         "juego": "Path of Exile 2"
       },
@@ -1082,7 +1082,7 @@
         "id": "187723793",
         "nombre": "donilool",
         "d": {
-          "2026-12-11": 361
+          "2026-12-11": 420
         },
         "juego": "League of Legends"
       },
@@ -1098,7 +1098,7 @@
         "id": "447059771",
         "nombre": "chousita___",
         "d": {
-          "2026-12-11": 351
+          "2026-12-11": 393
         },
         "juego": "EA Sports FC 27"
       },
@@ -1106,7 +1106,7 @@
         "id": "691492921",
         "nombre": "TheNoctis90",
         "d": {
-          "2026-12-11": 322
+          "2026-12-11": 470
         },
         "juego": "The Legend of Zelda: Ocarina of Time"
       },
@@ -1122,7 +1122,7 @@
         "id": "149107396",
         "nombre": "caresapo",
         "d": {
-          "2026-12-11": 307
+          "2026-12-11": 336
         },
         "juego": "League of Legends"
       },
@@ -1130,13 +1130,173 @@
         "id": "618930189",
         "nombre": "Jesucristo69x",
         "d": {
-          "2026-12-11": 300
+          "2026-12-11": 365
         },
         "juego": "Albion Online"
+      },
+      "illojuan": {
+        "id": "90075649",
+        "nombre": "IlloJuan",
+        "d": {
+          "2026-12-11": 31062
+        },
+        "juego": "Just Chatting"
+      },
+      "reventxz": {
+        "id": "40110994",
+        "nombre": "ReventXz",
+        "d": {
+          "2026-12-11": 1315
+        },
+        "juego": "Teamfight Tactics"
+      },
+      "trebor": {
+        "id": "537217836",
+        "nombre": "Trebor",
+        "d": {
+          "2026-12-11": 1139
+        },
+        "juego": "Brawl Stars"
+      },
+      "lazaplays": {
+        "id": "91616150",
+        "nombre": "LazaPLAYS",
+        "d": {
+          "2026-12-11": 1045
+        },
+        "juego": "Monster Hunter Wilds"
+      },
+      "silithur": {
+        "id": "31220977",
+        "nombre": "Silithur",
+        "d": {
+          "2026-12-11": 705
+        },
+        "juego": "World of Warcraft"
+      },
+      "snycmaster": {
+        "id": "45543526",
+        "nombre": "SnycMaster",
+        "d": {
+          "2026-12-11": 679
+        },
+        "juego": "Path of Exile 2"
+      },
+      "cristinini": {
+        "id": "123922797",
+        "nombre": "Cristinini",
+        "d": {
+          "2026-12-11": 664
+        },
+        "juego": "Just Chatting"
+      },
+      "deusamir": {
+        "id": "238008719",
+        "nombre": "deusamir",
+        "d": {
+          "2026-12-11": 653
+        },
+        "juego": "Call of Duty: Warzone"
+      },
+      "vickypalami": {
+        "id": "211121982",
+        "nombre": "vickypalami",
+        "d": {
+          "2026-12-11": 540
+        },
+        "juego": "Minecraft"
+      },
+      "nicro4fun": {
+        "id": "153594349",
+        "nombre": "nicro4fun",
+        "d": {
+          "2026-12-11": 400
+        },
+        "juego": "Path of Exile 2"
+      },
+      "syaazfnn": {
+        "id": "1076360390",
+        "nombre": "syaazfnn",
+        "d": {
+          "2026-12-11": 378
+        },
+        "juego": "Fortnite"
+      },
+      "fgrav_": {
+        "id": "806435226",
+        "nombre": "fgrav_",
+        "d": {
+          "2026-12-11": 360
+        },
+        "juego": "Wuthering Waves"
+      },
+      "shinchan_oficial": {
+        "id": "1389671297",
+        "nombre": "shinchan_oficial",
+        "d": {
+          "2026-12-11": 359
+        },
+        "juego": "Anime Squad"
+      },
+      "borjapavon": {
+        "id": "191144377",
+        "nombre": "BorjaPavon",
+        "d": {
+          "2026-12-11": 356
+        },
+        "juego": "Grand Theft Auto V"
+      },
+      "alphaprim1": {
+        "id": "1141477414",
+        "nombre": "alphaprim1",
+        "d": {
+          "2026-12-11": 354
+        },
+        "juego": "Once Human"
+      },
+      "sefirotks": {
+        "id": "86579979",
+        "nombre": "SefirotKS",
+        "d": {
+          "2026-12-11": 347
+        },
+        "juego": "Dead by Daylight"
+      },
+      "jesskiu": {
+        "id": "62523707",
+        "nombre": "Jesskiu",
+        "d": {
+          "2026-12-11": 324
+        },
+        "juego": "League of Legends"
+      },
+      "baxbeast": {
+        "id": "83691960",
+        "nombre": "BAXBEAST",
+        "d": {
+          "2026-12-11": 318
+        },
+        "juego": "Path of Exile 2"
+      },
+      "elcalvolol": {
+        "id": "754571401",
+        "nombre": "elcalvolol",
+        "d": {
+          "2026-12-11": 307
+        },
+        "juego": "Just Chatting"
+      },
+      "srguillester": {
+        "id": "76598870",
+        "nombre": "SrGuillester",
+        "d": {
+          "2026-12-11": 302
+        },
+        "juego": "Geometry Dash"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-11T18:39:39Z"
+    "ultima_muestra": "2026-12-11T20:05:07Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
