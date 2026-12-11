@@ -39,6 +39,9 @@
     },
     "djmariio": {
       "live": false
+    },
+    "ibai": {
+      "live": false
     }
   },
   "telegram_chat_id": 1378982904,
@@ -144,5 +147,452 @@
     "2026-12-11T11:04:36.107141+00:00",
     "2026-12-11T12:04:36.107141+00:00",
     "2026-12-11T13:04:36.107141+00:00"
-  ]
+  ],
+  "auge": {
+    "vistos": {
+      "werlyb": {
+        "id": "30357893",
+        "nombre": "Werlyb",
+        "d": {
+          "2026-12-11": 4337
+        },
+        "juego": "League of Legends"
+      },
+      "revenant": {
+        "id": "38446500",
+        "nombre": "REVENANT",
+        "d": {
+          "2026-12-11": 4317
+        },
+        "juego": "The Witcher IV"
+      },
+      "alexelcapo": {
+        "id": "36138196",
+        "nombre": "alexelcapo",
+        "d": {
+          "2026-12-11": 3774
+        },
+        "juego": "Nekome: Nazi Hunter"
+      },
+      "rxiirl": {
+        "id": "249877505",
+        "nombre": "RxiiRL",
+        "d": {
+          "2026-12-11": 3624
+        },
+        "juego": "Rocket League"
+      },
+      "rosdri_twitch": {
+        "id": "80216715",
+        "nombre": "Rosdri_Twitch",
+        "d": {
+          "2026-12-11": 3002
+        },
+        "juego": "Rocket League"
+      },
+      "x9nium": {
+        "id": "29377368",
+        "nombre": "x9nium",
+        "d": {
+          "2026-12-11": 2668
+        },
+        "juego": "Counter-Strike"
+      },
+      "morttimer11": {
+        "id": "245676259",
+        "nombre": "Morttimer11",
+        "d": {
+          "2026-12-11": 1783
+        },
+        "juego": "Path of Exile 2"
+      },
+      "luzu_tv": {
+        "id": "601665123",
+        "nombre": "LUZU_TV",
+        "d": {
+          "2026-12-11": 1626
+        },
+        "juego": "Talk Shows & Podcasts"
+      },
+      "anujbost": {
+        "id": "48268330",
+        "nombre": "Anujbost",
+        "d": {
+          "2026-12-11": 1525
+        },
+        "juego": "Just Chatting"
+      },
+      "guiyobr": {
+        "id": "555391272",
+        "nombre": "guiyobr",
+        "d": {
+          "2026-12-11": 1497
+        },
+        "juego": "Rocket League"
+      },
+      "bilaldelvalle": {
+        "id": "36302342",
+        "nombre": "BilalDelValle",
+        "d": {
+          "2026-12-11": 1443
+        },
+        "juego": "Path of Exile 2"
+      },
+      "pepe": {
+        "id": "488996078",
+        "nombre": "Pepe",
+        "d": {
+          "2026-12-11": 1408
+        },
+        "juego": "MARVEL Contest of Champions"
+      },
+      "menostrece": {
+        "id": "85652487",
+        "nombre": "MenosTrece",
+        "d": {
+          "2026-12-11": 1364
+        },
+        "juego": "Grand Theft Auto VI"
+      },
+      "sergiofferra": {
+        "id": "113366816",
+        "nombre": "SergioFFerra",
+        "d": {
+          "2026-12-11": 1359
+        },
+        "juego": "Rocket League"
+      },
+      "pokealexvgc": {
+        "id": "157723307",
+        "nombre": "PokeAlexVGC",
+        "d": {
+          "2026-12-11": 1293
+        },
+        "juego": "Special Events"
+      },
+      "sirmaza": {
+        "id": "39518378",
+        "nombre": "SirMaza",
+        "d": {
+          "2026-12-11": 1272
+        },
+        "juego": "VALORANT"
+      },
+      "elpelotasssss": {
+        "id": "688858334",
+        "nombre": "ElPelotasssss",
+        "d": {
+          "2026-12-11": 1230
+        },
+        "juego": "Albion Online"
+      },
+      "thegrefg": {
+        "id": "48878319",
+        "nombre": "TheGrefg",
+        "d": {
+          "2026-12-11": 1157
+        },
+        "juego": "Always On"
+      },
+      "s3kox": {
+        "id": "185866554",
+        "nombre": "s3kox",
+        "d": {
+          "2026-12-11": 1100
+        },
+        "juego": "Rust"
+      },
+      "hawnktv": {
+        "id": "43304416",
+        "nombre": "HawnkTV",
+        "d": {
+          "2026-12-11": 1085
+        },
+        "juego": "World of Warcraft"
+      },
+      "toniki": {
+        "id": "26008371",
+        "nombre": "Toniki",
+        "d": {
+          "2026-12-11": 995
+        },
+        "juego": "Overwatch"
+      },
+      "esportmaniacos": {
+        "id": "99625250",
+        "nombre": "Esportmaniacos",
+        "d": {
+          "2026-12-11": 952
+        },
+        "juego": "League of Legends"
+      },
+      "blackelespanolito": {
+        "id": "68124914",
+        "nombre": "blackelespanolito",
+        "d": {
+          "2026-12-11": 862
+        },
+        "juego": "Counter-Strike"
+      },
+      "bale_gg": {
+        "id": "410975773",
+        "nombre": "bale_gg",
+        "d": {
+          "2026-12-11": 827
+        },
+        "juego": "Clash Royale"
+      },
+      "agorafutbol": {
+        "id": "582419043",
+        "nombre": "agorafutbol",
+        "d": {
+          "2026-12-11": 807
+        },
+        "juego": "Sports"
+      },
+      "skain": {
+        "id": "106867975",
+        "nombre": "skain",
+        "d": {
+          "2026-12-11": 800
+        },
+        "juego": "Minecraft"
+      },
+      "xxxthefocusxxx": {
+        "id": "431460701",
+        "nombre": "xXxTheFocuSxXx",
+        "d": {
+          "2026-12-11": 712
+        },
+        "juego": "Rust"
+      },
+      "alvarostorm": {
+        "id": "419394030",
+        "nombre": "AlvaroStorm",
+        "d": {
+          "2026-12-11": 712
+        },
+        "juego": "League of Legends"
+      },
+      "pandarina": {
+        "id": "123122022",
+        "nombre": "Pandarina",
+        "d": {
+          "2026-12-11": 698
+        },
+        "juego": "World of Warcraft"
+      },
+      "midudev": {
+        "id": "422915264",
+        "nombre": "midudev",
+        "d": {
+          "2026-12-11": 683
+        },
+        "juego": "Software and Game Development"
+      },
+      "dheylo": {
+        "id": "29530640",
+        "nombre": "Dheylo",
+        "d": {
+          "2026-12-11": 683
+        },
+        "juego": "Fortnite"
+      },
+      "mictia00": {
+        "id": "116706369",
+        "nombre": "Mictia00",
+        "d": {
+          "2026-12-11": 657
+        },
+        "juego": "I'm Only Sleeping"
+      },
+      "angrodtralari": {
+        "id": "29470837",
+        "nombre": "AngrodTralari",
+        "d": {
+          "2026-12-11": 594
+        },
+        "juego": "Overwatch"
+      },
+      "olgaenvivo": {
+        "id": "884049537",
+        "nombre": "OLGAenVIVO",
+        "d": {
+          "2026-12-11": 579
+        },
+        "juego": "Talk Shows & Podcasts"
+      },
+      "arkvenger_tv": {
+        "id": "137002416",
+        "nombre": "arkvenger_tv",
+        "d": {
+          "2026-12-11": 529
+        },
+        "juego": "Star Citizen"
+      },
+      "elvirayuki": {
+        "id": "209514370",
+        "nombre": "ElviraYuki",
+        "d": {
+          "2026-12-11": 500
+        },
+        "juego": "Just Chatting"
+      },
+      "colotalls": {
+        "id": "230022007",
+        "nombre": "colotalls",
+        "d": {
+          "2026-12-11": 485
+        },
+        "juego": "Slots"
+      },
+      "kapo_013_barcelona": {
+        "id": "500270648",
+        "nombre": "KAPO_013_BARCELONA",
+        "d": {
+          "2026-12-11": 484
+        },
+        "juego": "Just Chatting"
+      },
+      "teconanita": {
+        "id": "151016308",
+        "nombre": "teconanita",
+        "d": {
+          "2026-12-11": 473
+        },
+        "juego": "Just Chatting"
+      },
+      "gonsabellla": {
+        "id": "405208912",
+        "nombre": "Gonsabellla",
+        "d": {
+          "2026-12-11": 461
+        },
+        "juego": "IRL"
+      },
+      "xamork": {
+        "id": "66797699",
+        "nombre": "Xamork",
+        "d": {
+          "2026-12-11": 461
+        },
+        "juego": "Special Events"
+      },
+      "feeckz": {
+        "id": "240510832",
+        "nombre": "Feeckz",
+        "d": {
+          "2026-12-11": 454
+        },
+        "juego": "Albion Online"
+      },
+      "americaesportsdota2": {
+        "id": "501828146",
+        "nombre": "AmericaEsportsDota2",
+        "d": {
+          "2026-12-11": 444
+        },
+        "juego": "Dota 2"
+      },
+      "vicens": {
+        "id": "101395464",
+        "nombre": "Vicens",
+        "d": {
+          "2026-12-11": 438
+        },
+        "juego": "Fortnite"
+      },
+      "bersgamer": {
+        "id": "28635965",
+        "nombre": "BersGamer",
+        "d": {
+          "2026-12-11": 433
+        },
+        "juego": "Marvel Rivals"
+      },
+      "mi_miau": {
+        "id": "497861261",
+        "nombre": "mi_miau",
+        "d": {
+          "2026-12-11": 432
+        },
+        "juego": "Just Chatting"
+      },
+      "todohollowknight": {
+        "id": "45827336",
+        "nombre": "TodoHollowKnight",
+        "d": {
+          "2026-12-11": 391
+        },
+        "juego": "Hollow Knight: Silksong"
+      },
+      "beapandita98": {
+        "id": "195774365",
+        "nombre": "beapandita98",
+        "d": {
+          "2026-12-11": 389
+        },
+        "juego": "How to Christmas"
+      },
+      "odeszatft": {
+        "id": "533124230",
+        "nombre": "OdeszaTFT",
+        "d": {
+          "2026-12-11": 371
+        },
+        "juego": "Teamfight Tactics"
+      },
+      "l0k0hgaming": {
+        "id": "52642922",
+        "nombre": "L0k0hgaming",
+        "d": {
+          "2026-12-11": 360
+        },
+        "juego": "Just Chatting"
+      },
+      "fmrockandpop": {
+        "id": "797469190",
+        "nombre": "FMRockAndPop",
+        "d": {
+          "2026-12-11": 355
+        },
+        "juego": "Talk Shows & Podcasts"
+      },
+      "sh4rin": {
+        "id": "454660530",
+        "nombre": "Sh4rin",
+        "d": {
+          "2026-12-11": 352
+        },
+        "juego": "Just Chatting"
+      },
+      "islautaarg00": {
+        "id": "185939499",
+        "nombre": "IsLautaARG00",
+        "d": {
+          "2026-12-11": 340
+        },
+        "juego": "Rust"
+      },
+      "divinoxxy": {
+        "id": "515797125",
+        "nombre": "divinoxxy",
+        "d": {
+          "2026-12-11": 304
+        },
+        "juego": "Slots"
+      },
+      "estaciontv": {
+        "id": "892485468",
+        "nombre": "estaciontv",
+        "d": {
+          "2026-12-11": 302
+        },
+        "juego": "Talk Shows & Podcasts"
+      }
+    },
+    "desde": "2026-12-11",
+    "ultima_muestra": "2026-12-11T15:36:43Z"
+  },
+  "extras": {}
 }
