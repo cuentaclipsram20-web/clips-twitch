@@ -27,6 +27,13 @@ class Telegram:
             timeout=30,
         )
 
+    def text_buttons(self, msg, buttons):
+        requests.post(
+            f"{self.base}/sendMessage", timeout=30,
+            data={"chat_id": self.chat_id, "text": msg, "disable_web_page_preview": True,
+                  "reply_markup": json.dumps({"inline_keyboard": [buttons]})},
+        )
+
     def video(self, path, caption, buttons=None):
         data = {"chat_id": self.chat_id, "caption": caption[:1000], "supports_streaming": True}
         if buttons:

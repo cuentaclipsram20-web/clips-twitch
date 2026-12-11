@@ -8,6 +8,7 @@ streamers:
   - login: peereira7
   - login: elxokas
   - login: DjMaRiiO
+  - login: ibai
   # La cámara se detecta sola. Si en algún streamer falla, puedes fijarla a mano
   # en fracciones de la pantalla [x, y, ancho, alto]. Ejemplo (cámara arriba a la izquierda):
   # - login: ibai
@@ -43,3 +44,15 @@ idioma: es
 modelo_whisper: small     # tiny (rápido), base, small (recomendado), medium (lento)
 usar_chat: true
 hashtags: [humor, gaming, parati]
+
+# Extras automáticos (gratis: API de Twitch + Gemini, sin Claude)
+descubrir: true                 # cada día desde las 11:00: streamers en auge + clips de tendencia
+auge_min_espectadores: 3000     # pico mínimo para proponerte un streamer en auge
+auge_max_dia: 2                 # como mucho, propuestas de streamers al día (te llegan con ✅ / ❌)
+tendencia_clips: true           # clips de streamers que no sigues: solo a Telegram, no se publican
+tendencia_candidatos: 8         # cuántos revisa la IA cada día
+tendencia_max: 3                # cuántos te manda como mucho
+recopilatorio: true             # cada domingo desde las 17:00: lo mejor de la semana, a TikTok
+recopilatorio_titulo: Lo mejor de la semana en Twitch
+recopilatorio_max_segundos: 170 # duración máxima del recopilatorio
+recopilatorio_max_por_clip: 30  # segundos máximos de cada clip dentro del recopilatorio

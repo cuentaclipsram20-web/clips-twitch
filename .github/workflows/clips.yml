@@ -9,6 +9,10 @@ on:
         description: "Prueba: usuario de Twitch cuyo último VOD quieres procesar ya (ej. illojuan)"
         required: false
         default: ""
+      test_extra:
+        description: "Prueba: lanzar ya una tarea extra (descubrir o recopilatorio)"
+        required: false
+        default: ""
 
 concurrency:
   group: clips
@@ -39,6 +43,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
           TEST_STREAMER: ${{ inputs.test_streamer }}
+          TEST_EXTRA: ${{ inputs.test_extra }}
 
       - name: Instalar herramientas de vídeo
         if: steps.check.outputs.work == 'true'
@@ -79,5 +84,5 @@ jobs:
         run: |
           git config user.name "clips-bot"
           git config user.email "clips-bot@users.noreply.github.com"
-          git add state.json
+          git add state.json config.yaml
           git diff --cached --quiet || (git commit -q -m "Actualizar estado" && git pull -q --rebase && git push -q)

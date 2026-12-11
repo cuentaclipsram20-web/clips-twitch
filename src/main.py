@@ -3,6 +3,7 @@
 Uso:
   python src/main.py check     -> mira quién está en directo y apunta los directos que han acabado
   python src/main.py process   -> genera y envía los clips de los directos pendientes
+                                  (y las tareas extra: tendencias diarias y recopilatorio semanal)
 """
 import json
 import os
@@ -18,6 +19,7 @@ import yaml
 sys.stdout.reconfigure(line_buffering=True)  # que el registro de GitHub se vea al momento
 
 import ai
+import extras
 import moments
 import publisher
 import render
@@ -108,6 +110,15 @@ def check():
             print(f"Prueba: no encuentro VOD de '{test}'")
 
     try:
+        extras.sample(tw, state, cfg)
+    except Exception:
+        traceback.print_exc()
+    try:
+        extras.due(state, cfg, pending, (os.environ.get("TEST_EXTRA") or "").strip().lower())
+    except Exception:
+        traceback.print_exc()
+
+    try:
         approvals(state, cfg)
     except Exception:
         traceback.print_exc()
@@ -118,7 +129,10 @@ def check():
 def approvals(state, cfg):
     """Mira si has pulsado ✅ o ❌ en Telegram y programa o descarta esos clips."""
     pend = state.get("pendientes") or {}
-    if not pend or not state.get("telegram_chat_id") or not os.environ.get("TELEGRAM_BOT_TOKEN"):
+    extras.expire_proposals(state)
+    proposals = state.get("auge", {}).get("propuestas") or {}
+    if (not pend and not proposals) or not state.get("telegram_chat_id") \
+            or not os.environ.get("TELEGRAM_BOT_TOKEN"):
         return
     tg = Telegram(os.environ["TELEGRAM_BOT_TOKEN"], state["telegram_chat_id"])
     presses, state["tg_offset"] = tg.button_presses(state.get("tg_offset"))
@@ -127,6 +141,12 @@ def approvals(state, cfg):
         if msg.get("chat", {}).get("id") != state["telegram_chat_id"]:
             continue
         action, _, pid = (cq.get("data") or "").partition(":")
+        if action in ("sa", "sn"):  # streamer en auge: añadir / no
+            note = extras.handle_streamer_button(action, pid, state)
+            print(note)
+            tg.answer(cq["id"], note[:190])
+            tg.remove_buttons(msg["chat"]["id"], msg["message_id"], note)
+            continue
         item = pend.pop(pid, None)
         if not item:
             tg.answer(cq["id"], "Este clip ya no está pendiente")
@@ -373,14 +393,22 @@ def process():
     remaining = []
     for job in pending:
         try:
-            process_job(job, cfg, tw, tg, state)
+            if job.get("type") == "descubrir":
+                extras.descubrir(cfg, tw, tg, state)
+            elif job.get("type") == "recopilatorio":
+                extras.recopilatorio(cfg, tw, tg, state)
+            else:
+                process_job(job, cfg, tw, tg, state)
         except Exception:
             traceback.print_exc()
             job["attempts"] = job.get("attempts", 0) + 1
             if job["attempts"] < 2:
                 remaining.append(job)
             else:
-                tg.text(f"⚠️ No he podido procesar el directo de {job['login']}. Mira el log en GitHub.")
+                what = {"descubrir": "la búsqueda diaria de tendencias",
+                        "recopilatorio": "el recopilatorio semanal"}.get(job.get("type"),
+                                                                         f"el directo de {job['login']}")
+                tg.text(f"⚠️ No he podido hacer {what}. Mira el log en GitHub.")
         state["pending"] = remaining + pending[pending.index(job) + 1:]
         save_state(state)
     state["pending"] = remaining
