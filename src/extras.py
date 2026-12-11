@@ -78,6 +78,8 @@ def due(state, cfg, pending, test=""):
     if test in ("descubrir", "recopilatorio"):
         if test not in types:
             pending.append({"type": test, "login": test, "attempts": 0, "test": True})
+        if test == "descubrir":
+            hechos["descubrir"] = _today()  # que no se repita hoy otra vez
         print(f"Prueba: lanzo '{test}' ahora")
         return
     if cfg.get("descubrir", True) and local.hour >= 11 and hechos.get("descubrir") != _today() \
