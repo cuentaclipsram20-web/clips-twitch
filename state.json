@@ -299,7 +299,7 @@
         "nombre": "TheGrefg",
         "d": {
           "2026-12-11": 1157,
-          "2026-12-12": 1028
+          "2026-12-12": 1140
         },
         "juego": "Always On"
       },
@@ -413,7 +413,7 @@
         "nombre": "Mictia00",
         "d": {
           "2026-12-11": 1232,
-          "2026-12-12": 1229
+          "2026-12-12": 1293
         },
         "juego": "Minecraft"
       },
@@ -704,7 +704,7 @@
         "nombre": "CAHOS_GAMING",
         "d": {
           "2026-12-11": 831,
-          "2026-12-12": 933
+          "2026-12-12": 981
         },
         "juego": "Path of Exile 2"
       },
@@ -990,7 +990,7 @@
           "2026-12-11": 1153,
           "2026-12-12": 1250
         },
-        "juego": "Assetto Corsa"
+        "juego": "Just Chatting"
       },
       "sadicaz": {
         "id": "452016586",
@@ -1153,7 +1153,7 @@
         "nombre": "caresapo",
         "d": {
           "2026-12-11": 365,
-          "2026-12-12": 621
+          "2026-12-12": 638
         },
         "juego": "League of Legends"
       },
@@ -1485,7 +1485,7 @@
         "nombre": "NorgannonHH",
         "d": {
           "2026-12-11": 764,
-          "2026-12-12": 973
+          "2026-12-12": 986
         },
         "juego": "World of Warcraft"
       },
@@ -1755,7 +1755,7 @@
         "id": "42686036",
         "nombre": "lolmechs",
         "d": {
-          "2026-12-12": 513
+          "2026-12-12": 610
         },
         "juego": "League of Legends"
       },
@@ -1787,9 +1787,9 @@
         "id": "167189231",
         "nombre": "Staryuuki",
         "d": {
-          "2026-12-12": 2453
+          "2026-12-12": 2980
         },
-        "juego": "Just Chatting"
+        "juego": "Grand Theft Auto VI"
       },
       "jennsanli": {
         "id": "547235609",
@@ -1803,7 +1803,7 @@
         "id": "109093498",
         "nombre": "SofiKimmy",
         "d": {
-          "2026-12-12": 938
+          "2026-12-12": 979
         },
         "juego": "League of Legends"
       },
@@ -1827,7 +1827,7 @@
         "id": "272168411",
         "nombre": "RenRize",
         "d": {
-          "2026-12-12": 724
+          "2026-12-12": 822
         },
         "juego": "Minecraft"
       },
@@ -1867,7 +1867,7 @@
         "id": "24534372",
         "nombre": "JimRsng",
         "d": {
-          "2026-12-12": 443
+          "2026-12-12": 543
         },
         "juego": "Path of Exile 2"
       },
@@ -1901,7 +1901,7 @@
         "d": {
           "2026-12-12": 395
         },
-        "juego": "Just Chatting"
+        "juego": "The Legend of Zelda: Ocarina of Time"
       },
       "stepz2": {
         "id": "516913669",
@@ -1915,13 +1915,165 @@
         "id": "83999834",
         "nombre": "MattGael",
         "d": {
-          "2026-12-12": 312
+          "2026-12-12": 315
         },
         "juego": "Resident Evil 4"
+      },
+      "speedssj": {
+        "id": "48080200",
+        "nombre": "speedSSJ",
+        "d": {
+          "2026-12-12": 1204
+        },
+        "juego": "Slots"
+      },
+      "kalixslots": {
+        "id": "835074712",
+        "nombre": "kalixslots",
+        "d": {
+          "2026-12-12": 1144
+        },
+        "juego": "Slots"
+      },
+      "cursedfiber78": {
+        "id": "231053562",
+        "nombre": "CursedFiber78",
+        "d": {
+          "2026-12-12": 859
+        },
+        "juego": "Overwatch"
+      },
+      "pabellon_4": {
+        "id": "514595736",
+        "nombre": "PABELLON_4",
+        "d": {
+          "2026-12-12": 848
+        },
+        "juego": "Slots"
+      },
+      "sebriusvt": {
+        "id": "1224958651",
+        "nombre": "sebriusvt",
+        "d": {
+          "2026-12-12": 483
+        },
+        "juego": "Marvel Rivals"
+      },
+      "jonnijuro": {
+        "id": "228428255",
+        "nombre": "Jonnijuro",
+        "d": {
+          "2026-12-12": 440
+        },
+        "juego": "League of Legends"
+      },
+      "itschriszelev": {
+        "id": "731803873",
+        "nombre": "itschriszelev",
+        "d": {
+          "2026-12-12": 410
+        },
+        "juego": "Just Chatting"
+      },
+      "elcamacho24": {
+        "id": "555601967",
+        "nombre": "elcamacho24",
+        "d": {
+          "2026-12-12": 399
+        },
+        "juego": "Just Chatting"
+      },
+      "frrank7": {
+        "id": "787834205",
+        "nombre": "Frrank7",
+        "d": {
+          "2026-12-12": 368
+        },
+        "juego": "Slots"
+      },
+      "lukasnorton": {
+        "id": "186408787",
+        "nombre": "lukasnorton",
+        "d": {
+          "2026-12-12": 356
+        },
+        "juego": "Slots"
+      },
+      "agbin3r": {
+        "id": "28344564",
+        "nombre": "AGBIN3R",
+        "d": {
+          "2026-12-12": 355
+        },
+        "juego": "F1 25"
+      },
+      "lawlergg": {
+        "id": "253605042",
+        "nombre": "LawlerGG",
+        "d": {
+          "2026-12-12": 353
+        },
+        "juego": "ROB RUN"
+      },
+      "jugandorcriticonoficial": {
+        "id": "424999650",
+        "nombre": "JugandorCriticonOficial",
+        "d": {
+          "2026-12-12": 348
+        },
+        "juego": "Just Chatting"
+      },
+      "xwlumpy": {
+        "id": "662899088",
+        "nombre": "xwLUMPY",
+        "d": {
+          "2026-12-12": 346
+        },
+        "juego": "VALORANT"
+      },
+      "jaadezz": {
+        "id": "1173965512",
+        "nombre": "Jaadezz",
+        "d": {
+          "2026-12-12": 345
+        },
+        "juego": "Albion Online"
+      },
+      "polilinker": {
+        "id": "736745453",
+        "nombre": "polilinker",
+        "d": {
+          "2026-12-12": 345
+        },
+        "juego": "Just Chatting"
+      },
+      "barcagamer": {
+        "id": "123042641",
+        "nombre": "BarcaGamer",
+        "d": {
+          "2026-12-12": 341
+        },
+        "juego": "Just Chatting"
+      },
+      "delt4forc3": {
+        "id": "31894912",
+        "nombre": "Delt4Forc3",
+        "d": {
+          "2026-12-12": 330
+        },
+        "juego": "Resident Evil 4"
+      },
+      "alineetv": {
+        "id": "96909398",
+        "nombre": "AlineeTV",
+        "d": {
+          "2026-12-12": 315
+        },
+        "juego": "Just Chatting"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T02:16:38Z"
+    "ultima_muestra": "2026-12-12T03:50:04Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
