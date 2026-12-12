@@ -191,7 +191,7 @@
         "nombre": "Rosdri_Twitch",
         "d": {
           "2026-12-11": 3002,
-          "2026-12-12": 1706
+          "2026-12-12": 1936
         },
         "juego": "Rocket League"
       },
@@ -200,7 +200,7 @@
         "nombre": "x9nium",
         "d": {
           "2026-12-11": 2668,
-          "2026-12-12": 2135
+          "2026-12-12": 2567
         },
         "juego": "Counter-Strike"
       },
@@ -217,7 +217,8 @@
         "id": "601665123",
         "nombre": "LUZU_TV",
         "d": {
-          "2026-12-11": 1626
+          "2026-12-11": 1626,
+          "2026-12-12": 518
         },
         "juego": "Talk Shows & Podcasts"
       },
@@ -276,7 +277,7 @@
         "nombre": "PokeAlexVGC",
         "d": {
           "2026-12-11": 1367,
-          "2026-12-12": 1278
+          "2026-12-12": 1885
         },
         "juego": "Pokémon Champions"
       },
@@ -293,7 +294,7 @@
         "nombre": "ElPelotasssss",
         "d": {
           "2026-12-11": 1235,
-          "2026-12-12": 1085
+          "2026-12-12": 1180
         },
         "juego": "Albion Online"
       },
@@ -302,7 +303,7 @@
         "nombre": "TheGrefg",
         "d": {
           "2026-12-11": 1157,
-          "2026-12-12": 1255
+          "2026-12-12": 1651
         },
         "juego": "Always On"
       },
@@ -320,7 +321,7 @@
         "nombre": "HawnkTV",
         "d": {
           "2026-12-11": 1527,
-          "2026-12-12": 898
+          "2026-12-12": 1411
         },
         "juego": "World of Warcraft"
       },
@@ -345,7 +346,7 @@
         "nombre": "blackelespanolito",
         "d": {
           "2026-12-11": 862,
-          "2026-12-12": 1071
+          "2026-12-12": 1096
         },
         "juego": "Counter-Strike"
       },
@@ -410,9 +411,10 @@
         "id": "29530640",
         "nombre": "Dheylo",
         "d": {
-          "2026-12-11": 683
+          "2026-12-11": 683,
+          "2026-12-12": 612
         },
-        "juego": "Just Chatting"
+        "juego": "Fortnite"
       },
       "mictia00": {
         "id": "116706369",
@@ -428,7 +430,7 @@
         "nombre": "AngrodTralari",
         "d": {
           "2026-12-11": 594,
-          "2026-12-12": 453
+          "2026-12-12": 580
         },
         "juego": "Overwatch"
       },
@@ -444,7 +446,8 @@
         "id": "137002416",
         "nombre": "arkvenger_tv",
         "d": {
-          "2026-12-11": 633
+          "2026-12-11": 633,
+          "2026-12-12": 448
         },
         "juego": "Star Citizen"
       },
@@ -494,7 +497,7 @@
         "nombre": "Xamork",
         "d": {
           "2026-12-11": 613,
-          "2026-12-12": 592
+          "2026-12-12": 905
         },
         "juego": "Special Events"
       },
@@ -503,15 +506,16 @@
         "nombre": "Feeckz",
         "d": {
           "2026-12-11": 454,
-          "2026-12-12": 310
+          "2026-12-12": 449
         },
-        "juego": "Just Chatting"
+        "juego": "Albion Online"
       },
       "americaesportsdota2": {
         "id": "501828146",
         "nombre": "AmericaEsportsDota2",
         "d": {
-          "2026-12-11": 444
+          "2026-12-11": 444,
+          "2026-12-12": 327
         },
         "juego": "Dota 2"
       },
@@ -840,7 +844,7 @@
         "nombre": "shainny_",
         "d": {
           "2026-12-11": 751,
-          "2026-12-12": 738
+          "2026-12-12": 906
         },
         "juego": "Just Chatting"
       },
@@ -988,7 +992,7 @@
           "2026-12-11": 871,
           "2026-12-12": 722
         },
-        "juego": "VALORANT"
+        "juego": "Marvel Rivals"
       },
       "chicocartera": {
         "id": "51488044",
@@ -1020,9 +1024,10 @@
         "id": "167100879",
         "nombre": "abby_",
         "d": {
-          "2026-12-11": 925
+          "2026-12-11": 925,
+          "2026-12-12": 424
         },
-        "juego": "League of Legends"
+        "juego": "Just Chatting"
       },
       "ilutvlive": {
         "id": "51264119",
@@ -2284,7 +2289,7 @@
         "id": "56856966",
         "nombre": "BuckFernandez",
         "d": {
-          "2026-12-12": 365
+          "2026-12-12": 459
         },
         "juego": "7 Days to Die"
       },
@@ -2292,7 +2297,7 @@
         "id": "237440224",
         "nombre": "Cabolo",
         "d": {
-          "2026-12-12": 308
+          "2026-12-12": 341
         },
         "juego": "Path of Exile 2"
       },
@@ -2300,7 +2305,7 @@
         "id": "591776392",
         "nombre": "ArrozyDesgracias",
         "d": {
-          "2026-12-12": 559
+          "2026-12-12": 750
         },
         "juego": "Food & Drink"
       },
@@ -2324,13 +2329,53 @@
         "id": "59667627",
         "nombre": "Mada",
         "d": {
-          "2026-12-12": 301
+          "2026-12-12": 391
         },
         "juego": "Grand Theft Auto VI"
+      },
+      "bystaxx": {
+        "id": "25690271",
+        "nombre": "bysTaXx",
+        "d": {
+          "2026-12-12": 1259
+        },
+        "juego": "Counter-Strike"
+      },
+      "kuentinlol": {
+        "id": "50244027",
+        "nombre": "Kuentinlol",
+        "d": {
+          "2026-12-12": 516
+        },
+        "juego": "Path of Exile 2"
+      },
+      "tiempodejuegocope": {
+        "id": "600627573",
+        "nombre": "tiempodejuegocope",
+        "d": {
+          "2026-12-12": 426
+        },
+        "juego": "Sports"
+      },
+      "rodenasink": {
+        "id": "472263491",
+        "nombre": "rodenasink",
+        "d": {
+          "2026-12-12": 390
+        },
+        "juego": "Rayman Legends Retold"
+      },
+      "elopicanteslots": {
+        "id": "925704292",
+        "nombre": "elopicanteslots",
+        "d": {
+          "2026-12-12": 331
+        },
+        "juego": "Slots"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T12:47:22Z"
+    "ultima_muestra": "2026-12-12T14:10:50Z"
   },
   "extras": {
     "descubrir": "2026-12-12"
