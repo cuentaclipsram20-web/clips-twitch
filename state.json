@@ -182,7 +182,8 @@
         "id": "249877505",
         "nombre": "RxiiRL",
         "d": {
-          "2026-12-11": 3624
+          "2026-12-11": 3624,
+          "2026-12-12": 2724
         },
         "juego": "Rocket League"
       },
@@ -191,7 +192,7 @@
         "nombre": "Rosdri_Twitch",
         "d": {
           "2026-12-11": 3002,
-          "2026-12-12": 1936
+          "2026-12-12": 4081
         },
         "juego": "Rocket League"
       },
@@ -218,7 +219,7 @@
         "nombre": "LUZU_TV",
         "d": {
           "2026-12-11": 1626,
-          "2026-12-12": 518
+          "2026-12-12": 610
         },
         "juego": "Talk Shows & Podcasts"
       },
@@ -279,7 +280,7 @@
           "2026-12-11": 1367,
           "2026-12-12": 1885
         },
-        "juego": "Pokémon Champions"
+        "juego": "Special Events"
       },
       "sirmaza": {
         "id": "39518378",
@@ -303,7 +304,7 @@
         "nombre": "TheGrefg",
         "d": {
           "2026-12-11": 1157,
-          "2026-12-12": 1651
+          "2026-12-12": 1872
         },
         "juego": "Always On"
       },
@@ -321,7 +322,7 @@
         "nombre": "HawnkTV",
         "d": {
           "2026-12-11": 1527,
-          "2026-12-12": 1411
+          "2026-12-12": 1718
         },
         "juego": "World of Warcraft"
       },
@@ -430,7 +431,7 @@
         "nombre": "AngrodTralari",
         "d": {
           "2026-12-11": 594,
-          "2026-12-12": 580
+          "2026-12-12": 699
         },
         "juego": "Overwatch"
       },
@@ -447,7 +448,7 @@
         "nombre": "arkvenger_tv",
         "d": {
           "2026-12-11": 633,
-          "2026-12-12": 448
+          "2026-12-12": 543
         },
         "juego": "Star Citizen"
       },
@@ -488,7 +489,7 @@
         "nombre": "Gonsabellla",
         "d": {
           "2026-12-11": 461,
-          "2026-12-12": 464
+          "2026-12-12": 600
         },
         "juego": "IRL"
       },
@@ -506,7 +507,7 @@
         "nombre": "Feeckz",
         "d": {
           "2026-12-11": 454,
-          "2026-12-12": 449
+          "2026-12-12": 464
         },
         "juego": "Albion Online"
       },
@@ -614,7 +615,8 @@
         "id": "892485468",
         "nombre": "estaciontv",
         "d": {
-          "2026-12-11": 302
+          "2026-12-11": 302,
+          "2026-12-12": 317
         },
         "juego": "Talk Shows & Podcasts"
       },
@@ -630,9 +632,10 @@
         "id": "11355067",
         "nombre": "VEGETTA777",
         "d": {
-          "2026-12-11": 2156
+          "2026-12-11": 2156,
+          "2026-12-12": 1549
         },
-        "juego": "One More Lawn"
+        "juego": "Minecraft"
       },
       "gorilon": {
         "id": "240277531",
@@ -694,7 +697,8 @@
         "id": "135629563",
         "nombre": "snoodyboo",
         "d": {
-          "2026-12-11": 926
+          "2026-12-11": 926,
+          "2026-12-12": 620
         },
         "juego": "Teamfight Tactics"
       },
@@ -1025,7 +1029,7 @@
         "nombre": "abby_",
         "d": {
           "2026-12-11": 925,
-          "2026-12-12": 424
+          "2026-12-12": 1652
         },
         "juego": "Just Chatting"
       },
@@ -1294,7 +1298,7 @@
         "nombre": "shinchan_oficial",
         "d": {
           "2026-12-11": 512,
-          "2026-12-12": 620
+          "2026-12-12": 641
         },
         "juego": "Anime Squad"
       },
@@ -2177,7 +2181,7 @@
         "id": "58486016",
         "nombre": "Evangelion0",
         "d": {
-          "2026-12-12": 1622
+          "2026-12-12": 2094
         },
         "juego": "Path of Exile 2"
       },
@@ -2211,7 +2215,7 @@
         "d": {
           "2026-12-12": 1014
         },
-        "juego": "VALORANT"
+        "juego": "Deadlock"
       },
       "rubenmartinweb": {
         "id": "501133928",
@@ -2297,7 +2301,7 @@
         "id": "237440224",
         "nombre": "Cabolo",
         "d": {
-          "2026-12-12": 341
+          "2026-12-12": 387
         },
         "juego": "Path of Exile 2"
       },
@@ -2329,7 +2333,7 @@
         "id": "59667627",
         "nombre": "Mada",
         "d": {
-          "2026-12-12": 391
+          "2026-12-12": 429
         },
         "juego": "Grand Theft Auto VI"
       },
@@ -2337,7 +2341,7 @@
         "id": "25690271",
         "nombre": "bysTaXx",
         "d": {
-          "2026-12-12": 1259
+          "2026-12-12": 2340
         },
         "juego": "Counter-Strike"
       },
@@ -2345,7 +2349,7 @@
         "id": "50244027",
         "nombre": "Kuentinlol",
         "d": {
-          "2026-12-12": 516
+          "2026-12-12": 656
         },
         "juego": "Path of Exile 2"
       },
@@ -2353,7 +2357,7 @@
         "id": "600627573",
         "nombre": "tiempodejuegocope",
         "d": {
-          "2026-12-12": 426
+          "2026-12-12": 553
         },
         "juego": "Sports"
       },
@@ -2372,10 +2376,50 @@
           "2026-12-12": 331
         },
         "juego": "Slots"
+      },
+      "reudigruediger": {
+        "id": "45209774",
+        "nombre": "ReudigRuediger",
+        "d": {
+          "2026-12-12": 2190
+        },
+        "juego": "Dead by Daylight"
+      },
+      "karchez": {
+        "id": "91136321",
+        "nombre": "karchez",
+        "d": {
+          "2026-12-12": 765
+        },
+        "juego": "Special Events"
+      },
+      "suzyroxx": {
+        "id": "417684519",
+        "nombre": "Suzyroxx",
+        "d": {
+          "2026-12-12": 517
+        },
+        "juego": "Just Chatting"
+      },
+      "chiqui_ibai_twitch": {
+        "id": "1060658199",
+        "nombre": "chiqui_ibai_twitch",
+        "d": {
+          "2026-12-12": 508
+        },
+        "juego": "VALORANT"
+      },
+      "paracetamor": {
+        "id": "72312037",
+        "nombre": "paracetamor",
+        "d": {
+          "2026-12-12": 343
+        },
+        "juego": "Minecraft"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T14:10:50Z"
+    "ultima_muestra": "2026-12-12T15:15:12Z"
   },
   "extras": {
     "descubrir": "2026-12-12"
