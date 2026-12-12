@@ -29,7 +29,7 @@
       "live": true,
       "started_at": "2026-12-12T19:31:17Z",
       "user_id": "182714869",
-      "game": "Rocket League"
+      "game": "Outlast II"
     },
     "elxokas": {
       "live": true,
@@ -351,7 +351,7 @@
           "2026-12-11": 862,
           "2026-12-12": 1096
         },
-        "juego": "Counter-Strike"
+        "juego": "Call of Duty: Modern Warfare 4"
       },
       "bale_gg": {
         "id": "410975773",
@@ -374,7 +374,7 @@
         "nombre": "skain",
         "d": {
           "2026-12-11": 903,
-          "2026-12-12": 995
+          "2026-12-12": 1327
         },
         "juego": "League of Legends"
       },
@@ -630,7 +630,7 @@
           "2026-12-11": 8466,
           "2026-12-12": 8439
         },
-        "juego": "Rocket League"
+        "juego": "Outlast II"
       },
       "vegetta777": {
         "id": "11355067",
@@ -646,7 +646,7 @@
         "nombre": "gorilon",
         "d": {
           "2026-12-11": 2338,
-          "2026-12-12": 1536
+          "2026-12-12": 2183
         },
         "juego": "Fortnite"
       },
@@ -666,7 +666,7 @@
           "2026-12-11": 3907,
           "2026-12-12": 2498
         },
-        "juego": "Rocket League"
+        "juego": "Wii Party"
       },
       "futbol_fantasy": {
         "id": "651152965",
@@ -841,7 +841,8 @@
         "id": "108809839",
         "nombre": "Muchamiel",
         "d": {
-          "2026-12-11": 398
+          "2026-12-11": 398,
+          "2026-12-12": 304
         },
         "juego": "World of Warcraft"
       },
@@ -902,7 +903,7 @@
         "nombre": "NikoMfps",
         "d": {
           "2026-12-11": 388,
-          "2026-12-12": 341
+          "2026-12-12": 360
         },
         "juego": "Counter-Strike"
       },
@@ -1034,7 +1035,7 @@
         "nombre": "sadicaz",
         "d": {
           "2026-12-11": 848,
-          "2026-12-12": 836
+          "2026-12-12": 842
         },
         "juego": "Albion Online"
       },
@@ -1222,7 +1223,7 @@
         "nombre": "ReventXz",
         "d": {
           "2026-12-11": 2342,
-          "2026-12-12": 1960
+          "2026-12-12": 2034
         },
         "juego": "Teamfight Tactics"
       },
@@ -1249,9 +1250,9 @@
         "nombre": "Silithur",
         "d": {
           "2026-12-11": 1078,
-          "2026-12-12": 1331
+          "2026-12-12": 1518
         },
-        "juego": "Just Chatting"
+        "juego": "Slotbound"
       },
       "snycmaster": {
         "id": "45543526",
@@ -1318,7 +1319,7 @@
         "nombre": "shinchan_oficial",
         "d": {
           "2026-12-11": 512,
-          "2026-12-12": 692
+          "2026-12-12": 696
         },
         "juego": "Anime Squad"
       },
@@ -1335,7 +1336,7 @@
         "nombre": "alphaprim1",
         "d": {
           "2026-12-11": 600,
-          "2026-12-12": 491
+          "2026-12-12": 546
         },
         "juego": "Once Human"
       },
@@ -1439,7 +1440,7 @@
         "nombre": "AntonioMasMas",
         "d": {
           "2026-12-11": 412,
-          "2026-12-12": 323
+          "2026-12-12": 414
         },
         "juego": "Just Chatting"
       },
@@ -1472,7 +1473,7 @@
         "nombre": "dalesomtft",
         "d": {
           "2026-12-11": 323,
-          "2026-12-12": 381
+          "2026-12-12": 415
         },
         "juego": "Teamfight Tactics"
       },
@@ -1525,7 +1526,7 @@
         "nombre": "marinaifx",
         "d": {
           "2026-12-11": 1155,
-          "2026-12-12": 1303
+          "2026-12-12": 1388
         },
         "juego": "Just Chatting"
       },
@@ -1552,7 +1553,7 @@
         "nombre": "Miriam_Petricor",
         "d": {
           "2026-12-11": 537,
-          "2026-12-12": 566
+          "2026-12-12": 591
         },
         "juego": "Grand Theft Auto VI"
       },
@@ -1595,7 +1596,7 @@
         "nombre": "Sesuko",
         "d": {
           "2026-12-11": 341,
-          "2026-12-12": 595
+          "2026-12-12": 1092
         },
         "juego": "Overwatch"
       },
@@ -1621,7 +1622,7 @@
         "nombre": "Hyakujin",
         "d": {
           "2026-12-11": 307,
-          "2026-12-12": 301
+          "2026-12-12": 309
         },
         "juego": "ELDEN RING"
       },
@@ -1709,7 +1710,7 @@
         "id": "1120556552",
         "nombre": "titochapee",
         "d": {
-          "2026-12-12": 350
+          "2026-12-12": 536
         },
         "juego": "Just Chatting"
       },
@@ -1813,7 +1814,7 @@
         "id": "227351928",
         "nombre": "Erispheria",
         "d": {
-          "2026-12-12": 304
+          "2026-12-12": 377
         },
         "juego": "Just Chatting"
       },
@@ -2463,7 +2464,7 @@
         "d": {
           "2026-12-12": 719
         },
-        "juego": "Teamfight Tactics"
+        "juego": "Just Chatting"
       },
       "misspolaroid": {
         "id": "113058762",
@@ -2471,7 +2472,7 @@
         "d": {
           "2026-12-12": 559
         },
-        "juego": "Grand Theft Auto VI"
+        "juego": "League of Legends"
       },
       "damnastrid": {
         "id": "108392689",
@@ -2581,7 +2582,7 @@
         "id": "761926405",
         "nombre": "gabbyfortnitee",
         "d": {
-          "2026-12-12": 1138
+          "2026-12-12": 1496
         },
         "juego": "Fortnite"
       },
@@ -2653,7 +2654,7 @@
         "id": "115657971",
         "nombre": "rickyedit",
         "d": {
-          "2026-12-12": 2061
+          "2026-12-12": 2188
         },
         "juego": "Just Chatting"
       },
@@ -2661,7 +2662,7 @@
         "id": "620790524",
         "nombre": "Hipsilon2b",
         "d": {
-          "2026-12-12": 973
+          "2026-12-12": 1509
         },
         "juego": "Retro"
       },
@@ -2685,7 +2686,7 @@
         "id": "566375865",
         "nombre": "RyumiVT",
         "d": {
-          "2026-12-12": 617
+          "2026-12-12": 700
         },
         "juego": "Just Chatting"
       },
@@ -2693,7 +2694,7 @@
         "id": "485778009",
         "nombre": "romerofdps",
         "d": {
-          "2026-12-12": 424
+          "2026-12-12": 511
         },
         "juego": "Fortnite"
       },
@@ -2711,19 +2712,75 @@
         "d": {
           "2026-12-12": 348
         },
-        "juego": "Just Chatting"
+        "juego": "Quadrillion Carrots"
       },
       "esvandal": {
         "id": "35975319",
         "nombre": "EsVandal",
         "d": {
-          "2026-12-12": 315
+          "2026-12-12": 381
+        },
+        "juego": "Just Chatting"
+      },
+      "tvander": {
+        "id": "132279966",
+        "nombre": "tvandeR",
+        "d": {
+          "2026-12-12": 2952
+        },
+        "juego": "League of Legends"
+      },
+      "baptistao": {
+        "id": "147300700",
+        "nombre": "Baptistao",
+        "d": {
+          "2026-12-12": 474
+        },
+        "juego": "EA Sports FC 27"
+      },
+      "carmensandwich": {
+        "id": "232316529",
+        "nombre": "CarmenSandwich",
+        "d": {
+          "2026-12-12": 445
+        },
+        "juego": "League of Legends"
+      },
+      "girlofnox": {
+        "id": "129108719",
+        "nombre": "GirlOfNox",
+        "d": {
+          "2026-12-12": 360
+        },
+        "juego": "Just Chatting"
+      },
+      "hitboxking": {
+        "id": "45329736",
+        "nombre": "HITBOXKING",
+        "d": {
+          "2026-12-12": 354
+        },
+        "juego": "VALORANT"
+      },
+      "shrek_slots": {
+        "id": "1398450713",
+        "nombre": "shrek_slots",
+        "d": {
+          "2026-12-12": 328
+        },
+        "juego": "Slots"
+      },
+      "huesoperro": {
+        "id": "600944302",
+        "nombre": "huesoperro",
+        "d": {
+          "2026-12-12": 321
         },
         "juego": "Just Chatting"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T20:46:09Z"
+    "ultima_muestra": "2026-12-12T21:50:24Z"
   },
   "extras": {
     "descubrir": "2026-12-12"
