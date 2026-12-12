@@ -157,7 +157,8 @@
         "id": "30357893",
         "nombre": "Werlyb",
         "d": {
-          "2026-12-11": 5772
+          "2026-12-11": 5772,
+          "2026-12-12": 4312
         },
         "juego": "League of Legends"
       },
@@ -183,7 +184,7 @@
         "nombre": "RxiiRL",
         "d": {
           "2026-12-11": 3624,
-          "2026-12-12": 2724
+          "2026-12-12": 2786
         },
         "juego": "Rocket League"
       },
@@ -192,7 +193,7 @@
         "nombre": "Rosdri_Twitch",
         "d": {
           "2026-12-11": 3002,
-          "2026-12-12": 4081
+          "2026-12-12": 4092
         },
         "juego": "Rocket League"
       },
@@ -330,9 +331,10 @@
         "id": "26008371",
         "nombre": "Toniki",
         "d": {
-          "2026-12-11": 1765
+          "2026-12-11": 1765,
+          "2026-12-12": 1151
         },
-        "juego": "Marvel Rivals"
+        "juego": "Overwatch"
       },
       "esportmaniacos": {
         "id": "99625250",
@@ -433,7 +435,7 @@
           "2026-12-11": 594,
           "2026-12-12": 699
         },
-        "juego": "Overwatch"
+        "juego": "Marvel Rivals"
       },
       "olgaenvivo": {
         "id": "884049537",
@@ -448,7 +450,7 @@
         "nombre": "arkvenger_tv",
         "d": {
           "2026-12-11": 633,
-          "2026-12-12": 543
+          "2026-12-12": 574
         },
         "juego": "Star Citizen"
       },
@@ -516,7 +518,7 @@
         "nombre": "AmericaEsportsDota2",
         "d": {
           "2026-12-11": 444,
-          "2026-12-12": 327
+          "2026-12-12": 385
         },
         "juego": "Dota 2"
       },
@@ -633,7 +635,7 @@
         "nombre": "VEGETTA777",
         "d": {
           "2026-12-11": 2156,
-          "2026-12-12": 1549
+          "2026-12-12": 2380
         },
         "juego": "Minecraft"
       },
@@ -698,7 +700,7 @@
         "nombre": "snoodyboo",
         "d": {
           "2026-12-11": 926,
-          "2026-12-12": 620
+          "2026-12-12": 911
         },
         "juego": "Teamfight Tactics"
       },
@@ -706,7 +708,8 @@
         "id": "174042680",
         "nombre": "Radossb",
         "d": {
-          "2026-12-11": 748
+          "2026-12-11": 748,
+          "2026-12-12": 389
         },
         "juego": "Fortnite"
       },
@@ -715,7 +718,7 @@
         "nombre": "Xurreriaivette",
         "d": {
           "2026-12-11": 681,
-          "2026-12-12": 597
+          "2026-12-12": 624
         },
         "juego": "Food & Drink"
       },
@@ -767,7 +770,8 @@
         "id": "178443161",
         "nombre": "Stradi",
         "d": {
-          "2026-12-11": 493
+          "2026-12-11": 493,
+          "2026-12-12": 331
         },
         "juego": "iRacing"
       },
@@ -807,7 +811,8 @@
         "id": "521822000",
         "nombre": "jeza1989",
         "d": {
-          "2026-12-11": 520
+          "2026-12-11": 520,
+          "2026-12-12": 335
         },
         "juego": "How to Christmas"
       },
@@ -865,7 +870,7 @@
         "nombre": "PokerStarsEspanol",
         "d": {
           "2026-12-11": 396,
-          "2026-12-12": 409
+          "2026-12-12": 415
         },
         "juego": "Poker"
       },
@@ -1031,7 +1036,7 @@
           "2026-12-11": 925,
           "2026-12-12": 1652
         },
-        "juego": "Just Chatting"
+        "juego": "Hollow Knight: Silksong"
       },
       "ilutvlive": {
         "id": "51264119",
@@ -1086,7 +1091,8 @@
         "id": "39692658",
         "nombre": "ElOjoNinja",
         "d": {
-          "2026-12-11": 445
+          "2026-12-11": 445,
+          "2026-12-12": 341
         },
         "juego": "League of Legends"
       },
@@ -1273,7 +1279,7 @@
         "nombre": "nicro4fun",
         "d": {
           "2026-12-11": 412,
-          "2026-12-12": 379
+          "2026-12-12": 511
         },
         "juego": "Path of Exile 2"
       },
@@ -1382,9 +1388,9 @@
         "nombre": "elBokeron",
         "d": {
           "2026-12-11": 515,
-          "2026-12-12": 450
+          "2026-12-12": 999
         },
-        "juego": "Left 4 Dead 2"
+        "juego": "World of Warcraft"
       },
       "rocketstreetlive": {
         "id": "116000787",
@@ -1823,7 +1829,7 @@
         "d": {
           "2026-12-12": 1306
         },
-        "juego": "I'm Only Sleeping"
+        "juego": "IRL"
       },
       "sofikimmy": {
         "id": "109093498",
@@ -1911,7 +1917,7 @@
         "d": {
           "2026-12-12": 413
         },
-        "juego": "Counter-Strike"
+        "juego": "Virtual Casino"
       },
       "figliore": {
         "id": "945741273",
@@ -2381,7 +2387,7 @@
         "id": "45209774",
         "nombre": "ReudigRuediger",
         "d": {
-          "2026-12-12": 2190
+          "2026-12-12": 3352
         },
         "juego": "Dead by Daylight"
       },
@@ -2413,13 +2419,61 @@
         "id": "72312037",
         "nombre": "paracetamor",
         "d": {
-          "2026-12-12": 343
+          "2026-12-12": 426
         },
         "juego": "Minecraft"
+      },
+      "gerardromero": {
+        "id": "605221125",
+        "nombre": "gerardromero",
+        "d": {
+          "2026-12-12": 2311
+        },
+        "juego": "Sports"
+      },
+      "hecthortattoo": {
+        "id": "519980178",
+        "nombre": "HecthorTattoo",
+        "d": {
+          "2026-12-12": 1605
+        },
+        "juego": "Just Chatting"
+      },
+      "pausenpaii": {
+        "id": "61473477",
+        "nombre": "PauSenpaii",
+        "d": {
+          "2026-12-12": 684
+        },
+        "juego": "Just Chatting"
+      },
+      "misspolaroid": {
+        "id": "113058762",
+        "nombre": "MissPolaroid",
+        "d": {
+          "2026-12-12": 449
+        },
+        "juego": "Just Chatting"
+      },
+      "damnastrid": {
+        "id": "108392689",
+        "nombre": "damnastrid",
+        "d": {
+          "2026-12-12": 378
+        },
+        "juego": "League of Legends"
+      },
+      "letrows": {
+        "id": "477345170",
+        "nombre": "letrows",
+        "d": {
+          "2026-12-12": 356
+        },
+        "juego": "Wuthering Waves"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T15:15:12Z"
+    "ultima_muestra": "2026-12-12T16:26:46Z"
   },
   "extras": {
     "descubrir": "2026-12-12"
