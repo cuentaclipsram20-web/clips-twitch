@@ -310,7 +310,7 @@
           "2026-12-11": 1304,
           "2026-12-12": 1269
         },
-        "juego": "Rust"
+        "juego": ""
       },
       "hawnktv": {
         "id": "43304416",
@@ -415,7 +415,7 @@
           "2026-12-11": 1232,
           "2026-12-12": 1351
         },
-        "juego": "League of Legends"
+        "juego": "I'm Only Sleeping"
       },
       "angrodtralari": {
         "id": "29470837",
@@ -1789,7 +1789,7 @@
         "d": {
           "2026-12-12": 3058
         },
-        "juego": "Grand Theft Auto VI"
+        "juego": "ASMR"
       },
       "jennsanli": {
         "id": "547235609",
@@ -1797,7 +1797,7 @@
         "d": {
           "2026-12-12": 1306
         },
-        "juego": "IRL"
+        "juego": "I'm Only Sleeping"
       },
       "sofikimmy": {
         "id": "109093498",
@@ -1867,7 +1867,7 @@
         "id": "24534372",
         "nombre": "JimRsng",
         "d": {
-          "2026-12-12": 625
+          "2026-12-12": 640
         },
         "juego": "League of Legends"
       },
@@ -1899,9 +1899,9 @@
         "id": "106852329",
         "nombre": "mumusiraneitor",
         "d": {
-          "2026-12-12": 395
+          "2026-12-12": 496
         },
-        "juego": "The Legend of Zelda: Ocarina of Time"
+        "juego": "Just Chatting"
       },
       "stepz2": {
         "id": "516913669",
@@ -1979,9 +1979,9 @@
         "id": "555601967",
         "nombre": "elcamacho24",
         "d": {
-          "2026-12-12": 399
+          "2026-12-12": 929
         },
-        "juego": "Just Chatting"
+        "juego": "Minecraft"
       },
       "frrank7": {
         "id": "787834205",
@@ -2003,9 +2003,9 @@
         "id": "28344564",
         "nombre": "AGBIN3R",
         "d": {
-          "2026-12-12": 376
+          "2026-12-12": 385
         },
-        "juego": "F1 25"
+        "juego": "Just Chatting"
       },
       "lawlergg": {
         "id": "253605042",
@@ -2059,7 +2059,7 @@
         "id": "31894912",
         "nombre": "Delt4Forc3",
         "d": {
-          "2026-12-12": 443
+          "2026-12-12": 484
         },
         "juego": "Just Chatting"
       },
@@ -2091,13 +2091,69 @@
         "id": "132214615",
         "nombre": "whithblade",
         "d": {
-          "2026-12-12": 366
+          "2026-12-12": 372
         },
-        "juego": "Albion Online"
+        "juego": "Just Chatting"
+      },
+      "blackdesert_latino": {
+        "id": "784289762",
+        "nombre": "blackdesert_latino",
+        "d": {
+          "2026-12-12": 803
+        },
+        "juego": "Black Desert"
+      },
+      "ache": {
+        "id": "193032346",
+        "nombre": "Ache",
+        "d": {
+          "2026-12-12": 581
+        },
+        "juego": "Fortnite"
+      },
+      "rockstarcr": {
+        "id": "183246771",
+        "nombre": "RockstarCR",
+        "d": {
+          "2026-12-12": 470
+        },
+        "juego": "Clash Royale"
+      },
+      "filisgg": {
+        "id": "13343566",
+        "nombre": "Filisgg",
+        "d": {
+          "2026-12-12": 468
+        },
+        "juego": "Hollow Knight: Silksong"
+      },
+      "nymphaaea": {
+        "id": "641938359",
+        "nombre": "Nymphaaea",
+        "d": {
+          "2026-12-12": 441
+        },
+        "juego": "ASMR"
+      },
+      "danielaazuaje_": {
+        "id": "77669901",
+        "nombre": "DanielaAzuaje_",
+        "d": {
+          "2026-12-12": 420
+        },
+        "juego": "Just Chatting"
+      },
+      "aurorafractubela_uwu": {
+        "id": "604187751",
+        "nombre": "Aurorafractubela_uwu",
+        "d": {
+          "2026-12-12": 331
+        },
+        "juego": "ASMR"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T05:05:11Z"
+    "ultima_muestra": "2026-12-12T06:33:51Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
