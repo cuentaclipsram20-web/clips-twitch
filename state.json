@@ -199,7 +199,8 @@
         "id": "29377368",
         "nombre": "x9nium",
         "d": {
-          "2026-12-11": 2668
+          "2026-12-11": 2668,
+          "2026-12-12": 1410
         },
         "juego": "Counter-Strike"
       },
@@ -340,9 +341,10 @@
         "id": "68124914",
         "nombre": "blackelespanolito",
         "d": {
-          "2026-12-11": 862
+          "2026-12-11": 862,
+          "2026-12-12": 700
         },
-        "juego": "Call of Duty: Modern Warfare 4"
+        "juego": "Counter-Strike"
       },
       "bale_gg": {
         "id": "410975773",
@@ -584,7 +586,7 @@
         "nombre": "IsLautaARG00",
         "d": {
           "2026-12-11": 361,
-          "2026-12-12": 572
+          "2026-12-12": 672
         },
         "juego": "Rust"
       },
@@ -697,7 +699,7 @@
         "nombre": "Xurreriaivette",
         "d": {
           "2026-12-11": 681,
-          "2026-12-12": 443
+          "2026-12-12": 568
         },
         "juego": "Food & Drink"
       },
@@ -1024,7 +1026,7 @@
         "nombre": "dilanzito",
         "d": {
           "2026-12-11": 1072,
-          "2026-12-12": 1478
+          "2026-12-12": 1798
         },
         "juego": "Rust"
       },
@@ -1773,7 +1775,7 @@
         "id": "1056162342",
         "nombre": "Dibywenovy",
         "d": {
-          "2026-12-12": 305
+          "2026-12-12": 317
         },
         "juego": "Virtual Casino"
       },
@@ -2005,7 +2007,7 @@
         "id": "28344564",
         "nombre": "AGBIN3R",
         "d": {
-          "2026-12-12": 568
+          "2026-12-12": 688
         },
         "juego": "Just Chatting"
       },
@@ -2093,9 +2095,9 @@
         "id": "132214615",
         "nombre": "whithblade",
         "d": {
-          "2026-12-12": 372
+          "2026-12-12": 379
         },
-        "juego": "Just Chatting"
+        "juego": "Albion Online"
       },
       "blackdesert_latino": {
         "id": "784289762",
@@ -2109,7 +2111,7 @@
         "id": "193032346",
         "nombre": "Ache",
         "d": {
-          "2026-12-12": 932
+          "2026-12-12": 1150
         },
         "juego": "Fortnite"
       },
@@ -2149,7 +2151,7 @@
         "id": "604187751",
         "nombre": "Aurorafractubela_uwu",
         "d": {
-          "2026-12-12": 416
+          "2026-12-12": 514
         },
         "juego": "ASMR"
       },
@@ -2157,7 +2159,7 @@
         "id": "58486016",
         "nombre": "Evangelion0",
         "d": {
-          "2026-12-12": 489
+          "2026-12-12": 863
         },
         "juego": "Path of Exile 2"
       },
@@ -2176,10 +2178,66 @@
           "2026-12-12": 355
         },
         "juego": "Slots"
+      },
+      "troco7": {
+        "id": "193721189",
+        "nombre": "troco7",
+        "d": {
+          "2026-12-12": 569
+        },
+        "juego": "Slots"
+      },
+      "lucasrojo": {
+        "id": "91752888",
+        "nombre": "LucasRojo",
+        "d": {
+          "2026-12-12": 532
+        },
+        "juego": "VALORANT"
+      },
+      "rubenmartinweb": {
+        "id": "501133928",
+        "nombre": "rubenmartinweb",
+        "d": {
+          "2026-12-12": 523
+        },
+        "juego": "Sports"
+      },
+      "zorektzo": {
+        "id": "1047072443",
+        "nombre": "zorektzo",
+        "d": {
+          "2026-12-12": 492
+        },
+        "juego": "Counter-Strike"
+      },
+      "sagency_slots": {
+        "id": "837134797",
+        "nombre": "sagency_slots",
+        "d": {
+          "2026-12-12": 395
+        },
+        "juego": "Slots"
+      },
+      "yosoyricklive": {
+        "id": "204708397",
+        "nombre": "yosoyricklive",
+        "d": {
+          "2026-12-12": 338
+        },
+        "juego": "Clash Royale"
+      },
+      "speedrunsespanol": {
+        "id": "79774729",
+        "nombre": "SpeedrunsEspanol",
+        "d": {
+          "2026-12-12": 334
+        },
+        "juego": "Just Chatting"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T08:22:08Z"
+    "ultima_muestra": "2026-12-12T09:48:24Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
