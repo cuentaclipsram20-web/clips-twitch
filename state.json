@@ -477,9 +477,10 @@
         "id": "405208912",
         "nombre": "Gonsabellla",
         "d": {
-          "2026-12-11": 461
+          "2026-12-11": 461,
+          "2026-12-12": 464
         },
-        "juego": "Just Chatting"
+        "juego": "IRL"
       },
       "xamork": {
         "id": "66797699",
@@ -583,7 +584,7 @@
         "nombre": "IsLautaARG00",
         "d": {
           "2026-12-11": 361,
-          "2026-12-12": 389
+          "2026-12-12": 572
         },
         "juego": "Rust"
       },
@@ -695,7 +696,8 @@
         "id": "522351847",
         "nombre": "Xurreriaivette",
         "d": {
-          "2026-12-11": 681
+          "2026-12-11": 681,
+          "2026-12-12": 443
         },
         "juego": "Food & Drink"
       },
@@ -1022,7 +1024,7 @@
         "nombre": "dilanzito",
         "d": {
           "2026-12-11": 1072,
-          "2026-12-12": 1142
+          "2026-12-12": 1478
         },
         "juego": "Rust"
       },
@@ -1979,7 +1981,7 @@
         "id": "555601967",
         "nombre": "elcamacho24",
         "d": {
-          "2026-12-12": 929
+          "2026-12-12": 2022
         },
         "juego": "Minecraft"
       },
@@ -2003,7 +2005,7 @@
         "id": "28344564",
         "nombre": "AGBIN3R",
         "d": {
-          "2026-12-12": 385
+          "2026-12-12": 568
         },
         "juego": "Just Chatting"
       },
@@ -2099,7 +2101,7 @@
         "id": "784289762",
         "nombre": "blackdesert_latino",
         "d": {
-          "2026-12-12": 803
+          "2026-12-12": 831
         },
         "juego": "Black Desert"
       },
@@ -2107,7 +2109,7 @@
         "id": "193032346",
         "nombre": "Ache",
         "d": {
-          "2026-12-12": 581
+          "2026-12-12": 932
         },
         "juego": "Fortnite"
       },
@@ -2139,21 +2141,45 @@
         "id": "77669901",
         "nombre": "DanielaAzuaje_",
         "d": {
-          "2026-12-12": 420
+          "2026-12-12": 487
         },
-        "juego": "Just Chatting"
+        "juego": "Grand Theft Auto VI"
       },
       "aurorafractubela_uwu": {
         "id": "604187751",
         "nombre": "Aurorafractubela_uwu",
         "d": {
-          "2026-12-12": 331
+          "2026-12-12": 416
         },
         "juego": "ASMR"
+      },
+      "evangelion0": {
+        "id": "58486016",
+        "nombre": "Evangelion0",
+        "d": {
+          "2026-12-12": 489
+        },
+        "juego": "Path of Exile 2"
+      },
+      "iaguirregabiria": {
+        "id": "728682518",
+        "nombre": "iaguirregabiria",
+        "d": {
+          "2026-12-12": 448
+        },
+        "juego": "Sports"
+      },
+      "senorjackpot": {
+        "id": "1392073976",
+        "nombre": "senorjackpot",
+        "d": {
+          "2026-12-12": 355
+        },
+        "juego": "Slots"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T06:33:51Z"
+    "ultima_muestra": "2026-12-12T08:22:08Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
