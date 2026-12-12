@@ -32,7 +32,7 @@
       "game": "Rocket League"
     },
     "elxokas": {
-      "live": true,
+      "live": false,
       "started_at": "2026-12-11T17:39:07Z",
       "user_id": "31919607",
       "game": "Path of Exile 2"
@@ -116,14 +116,14 @@
     "elxokas": {
       "kind": "cam",
       "box": [
-        0.7794,
-        0.1209,
-        0.1901,
-        0.2403
+        0.824,
+        0.0892,
+        0.1615,
+        0.2041
       ],
       "pos": [
-        0.8744791666666667,
-        0.22083333333333333
+        0.9046875,
+        0.17407407407407408
       ]
     }
   },
@@ -143,7 +143,13 @@
     "2026-12-12T10:09:56.554896+00:00",
     "2026-12-12T11:09:56.554896+00:00",
     "2026-12-12T12:09:56.554896+00:00",
-    "2026-12-12T13:09:56.554896+00:00"
+    "2026-12-12T13:09:56.554896+00:00",
+    "2026-12-12T14:13:00.206985+00:00",
+    "2026-12-12T15:13:00.206985+00:00",
+    "2026-12-12T16:13:00.206985+00:00",
+    "2026-12-12T17:13:00.206985+00:00",
+    "2026-12-12T18:13:00.206985+00:00",
+    "2026-12-12T21:43:00.206985+00:00"
   ],
   "auge": {
     "vistos": {
@@ -293,7 +299,7 @@
         "nombre": "TheGrefg",
         "d": {
           "2026-12-11": 1157,
-          "2026-12-12": 943
+          "2026-12-12": 1028
         },
         "juego": "Always On"
       },
@@ -407,7 +413,7 @@
         "nombre": "Mictia00",
         "d": {
           "2026-12-11": 1232,
-          "2026-12-12": 1183
+          "2026-12-12": 1229
         },
         "juego": "Minecraft"
       },
@@ -512,7 +518,7 @@
         "nombre": "BersGamer",
         "d": {
           "2026-12-11": 527,
-          "2026-12-12": 397
+          "2026-12-12": 432
         },
         "juego": "Marvel Rivals"
       },
@@ -878,7 +884,7 @@
         "nombre": "CesGoD",
         "d": {
           "2026-12-11": 5493,
-          "2026-12-12": 3576
+          "2026-12-12": 3618
         },
         "juego": "MARVEL Contest of Champions"
       },
@@ -949,7 +955,7 @@
         "nombre": "Mixwell",
         "d": {
           "2026-12-11": 1451,
-          "2026-12-12": 1293
+          "2026-12-12": 1331
         },
         "juego": "VALORANT"
       },
@@ -981,9 +987,10 @@
         "id": "280408230",
         "nombre": "amablitz",
         "d": {
-          "2026-12-11": 1153
+          "2026-12-11": 1153,
+          "2026-12-12": 1250
         },
-        "juego": "Fortnite"
+        "juego": "Assetto Corsa"
       },
       "sadicaz": {
         "id": "452016586",
@@ -1146,7 +1153,7 @@
         "nombre": "caresapo",
         "d": {
           "2026-12-11": 365,
-          "2026-12-12": 554
+          "2026-12-12": 621
         },
         "juego": "League of Legends"
       },
@@ -1267,7 +1274,7 @@
         "nombre": "shinchan_oficial",
         "d": {
           "2026-12-11": 512,
-          "2026-12-12": 615
+          "2026-12-12": 620
         },
         "juego": "Anime Squad"
       },
@@ -1376,7 +1383,7 @@
         "nombre": "nadex_06",
         "d": {
           "2026-12-11": 416,
-          "2026-12-12": 392
+          "2026-12-12": 456
         },
         "juego": "Just Chatting"
       },
@@ -1471,14 +1478,14 @@
           "2026-12-11": 1155,
           "2026-12-12": 1303
         },
-        "juego": "Minecraft"
+        "juego": "Just Chatting"
       },
       "norgannonhh": {
         "id": "214147478",
         "nombre": "NorgannonHH",
         "d": {
           "2026-12-11": 764,
-          "2026-12-12": 862
+          "2026-12-12": 973
         },
         "juego": "World of Warcraft"
       },
@@ -1684,7 +1691,7 @@
         "id": "66302775",
         "nombre": "RobertoCein",
         "d": {
-          "2026-12-12": 2290
+          "2026-12-12": 3022
         },
         "juego": "Just Chatting"
       },
@@ -1716,7 +1723,7 @@
         "id": "883030439",
         "nombre": "Nuestropuntodevista",
         "d": {
-          "2026-12-12": 557
+          "2026-12-12": 776
         },
         "juego": "Just Chatting"
       },
@@ -1748,7 +1755,7 @@
         "id": "42686036",
         "nombre": "lolmechs",
         "d": {
-          "2026-12-12": 422
+          "2026-12-12": 513
         },
         "juego": "League of Legends"
       },
@@ -1764,13 +1771,157 @@
         "id": "1056162342",
         "nombre": "Dibywenovy",
         "d": {
-          "2026-12-12": 302
+          "2026-12-12": 305
         },
         "juego": "Virtual Casino"
+      },
+      "anabanana": {
+        "id": "470975603",
+        "nombre": "anabanana",
+        "d": {
+          "2026-12-12": 4533
+        },
+        "juego": "MARVEL Contest of Champions"
+      },
+      "staryuuki": {
+        "id": "167189231",
+        "nombre": "Staryuuki",
+        "d": {
+          "2026-12-12": 2453
+        },
+        "juego": "Just Chatting"
+      },
+      "jennsanli": {
+        "id": "547235609",
+        "nombre": "jennsanli",
+        "d": {
+          "2026-12-12": 1306
+        },
+        "juego": "Movie Night"
+      },
+      "sofikimmy": {
+        "id": "109093498",
+        "nombre": "SofiKimmy",
+        "d": {
+          "2026-12-12": 938
+        },
+        "juego": "League of Legends"
+      },
+      "teloresumo": {
+        "id": "206348583",
+        "nombre": "teloresumo",
+        "d": {
+          "2026-12-12": 749
+        },
+        "juego": "Just Chatting"
+      },
+      "tsk8": {
+        "id": "202563619",
+        "nombre": "tsk8",
+        "d": {
+          "2026-12-12": 736
+        },
+        "juego": "Slots"
+      },
+      "renrize": {
+        "id": "272168411",
+        "nombre": "RenRize",
+        "d": {
+          "2026-12-12": 724
+        },
+        "juego": "Minecraft"
+      },
+      "realvil_": {
+        "id": "1191297138",
+        "nombre": "Realvil_",
+        "d": {
+          "2026-12-12": 711
+        },
+        "juego": "Slots"
+      },
+      "nenecreative": {
+        "id": "106594300",
+        "nombre": "NeneCreative",
+        "d": {
+          "2026-12-12": 618
+        },
+        "juego": "Rocket League"
+      },
+      "notdario": {
+        "id": "238278822",
+        "nombre": "notdario",
+        "d": {
+          "2026-12-12": 530
+        },
+        "juego": "Slots"
+      },
+      "mafia_cabrera": {
+        "id": "1393897226",
+        "nombre": "mafia_cabrera",
+        "d": {
+          "2026-12-12": 491
+        },
+        "juego": "Games + Demos"
+      },
+      "jimrsng": {
+        "id": "24534372",
+        "nombre": "JimRsng",
+        "d": {
+          "2026-12-12": 443
+        },
+        "juego": "Path of Exile 2"
+      },
+      "belenyaa": {
+        "id": "146758860",
+        "nombre": "beleNyaa",
+        "d": {
+          "2026-12-12": 421
+        },
+        "juego": "Just Chatting"
+      },
+      "sharsok7": {
+        "id": "177459835",
+        "nombre": "sharsok7",
+        "d": {
+          "2026-12-12": 413
+        },
+        "juego": "Counter-Strike"
+      },
+      "figliore": {
+        "id": "945741273",
+        "nombre": "Figliore",
+        "d": {
+          "2026-12-12": 397
+        },
+        "juego": "Slots"
+      },
+      "mumusiraneitor": {
+        "id": "106852329",
+        "nombre": "mumusiraneitor",
+        "d": {
+          "2026-12-12": 395
+        },
+        "juego": "Just Chatting"
+      },
+      "stepz2": {
+        "id": "516913669",
+        "nombre": "stepz2",
+        "d": {
+          "2026-12-12": 336
+        },
+        "juego": "League of Legends"
+      },
+      "mattgael": {
+        "id": "83999834",
+        "nombre": "MattGael",
+        "d": {
+          "2026-12-12": 312
+        },
+        "juego": "Resident Evil 4"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T00:29:21Z"
+    "ultima_muestra": "2026-12-12T02:16:38Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
