@@ -299,7 +299,7 @@
         "nombre": "TheGrefg",
         "d": {
           "2026-12-11": 1157,
-          "2026-12-12": 1140
+          "2026-12-12": 1210
         },
         "juego": "Always On"
       },
@@ -413,9 +413,9 @@
         "nombre": "Mictia00",
         "d": {
           "2026-12-11": 1232,
-          "2026-12-12": 1293
+          "2026-12-12": 1351
         },
-        "juego": "Minecraft"
+        "juego": "League of Legends"
       },
       "angrodtralari": {
         "id": "29470837",
@@ -884,7 +884,7 @@
         "nombre": "CesGoD",
         "d": {
           "2026-12-11": 5493,
-          "2026-12-12": 3618
+          "2026-12-12": 3654
         },
         "juego": "MARVEL Contest of Champions"
       },
@@ -988,7 +988,7 @@
         "nombre": "amablitz",
         "d": {
           "2026-12-11": 1153,
-          "2026-12-12": 1250
+          "2026-12-12": 1500
         },
         "juego": "Just Chatting"
       },
@@ -1595,9 +1595,9 @@
         "id": "681384353",
         "nombre": "FeirlyGab",
         "d": {
-          "2026-12-12": 619
+          "2026-12-12": 1455
         },
-        "juego": "Special Events"
+        "juego": "QSMP"
       },
       "itsmaeloc": {
         "id": "1411433730",
@@ -1755,7 +1755,7 @@
         "id": "42686036",
         "nombre": "lolmechs",
         "d": {
-          "2026-12-12": 610
+          "2026-12-12": 621
         },
         "juego": "League of Legends"
       },
@@ -1787,7 +1787,7 @@
         "id": "167189231",
         "nombre": "Staryuuki",
         "d": {
-          "2026-12-12": 2980
+          "2026-12-12": 3058
         },
         "juego": "Grand Theft Auto VI"
       },
@@ -1797,7 +1797,7 @@
         "d": {
           "2026-12-12": 1306
         },
-        "juego": "Movie Night"
+        "juego": "IRL"
       },
       "sofikimmy": {
         "id": "109093498",
@@ -1829,7 +1829,7 @@
         "d": {
           "2026-12-12": 822
         },
-        "juego": "Minecraft"
+        "juego": "Just Chatting"
       },
       "realvil_": {
         "id": "1191297138",
@@ -1867,9 +1867,9 @@
         "id": "24534372",
         "nombre": "JimRsng",
         "d": {
-          "2026-12-12": 543
+          "2026-12-12": 625
         },
-        "juego": "Path of Exile 2"
+        "juego": "League of Legends"
       },
       "belenyaa": {
         "id": "146758860",
@@ -1939,7 +1939,7 @@
         "id": "231053562",
         "nombre": "CursedFiber78",
         "d": {
-          "2026-12-12": 859
+          "2026-12-12": 1016
         },
         "juego": "Overwatch"
       },
@@ -1971,7 +1971,7 @@
         "id": "731803873",
         "nombre": "itschriszelev",
         "d": {
-          "2026-12-12": 410
+          "2026-12-12": 447
         },
         "juego": "Just Chatting"
       },
@@ -2003,7 +2003,7 @@
         "id": "28344564",
         "nombre": "AGBIN3R",
         "d": {
-          "2026-12-12": 355
+          "2026-12-12": 376
         },
         "juego": "F1 25"
       },
@@ -2011,7 +2011,7 @@
         "id": "253605042",
         "nombre": "LawlerGG",
         "d": {
-          "2026-12-12": 353
+          "2026-12-12": 369
         },
         "juego": "ROB RUN"
       },
@@ -2019,7 +2019,7 @@
         "id": "424999650",
         "nombre": "JugandorCriticonOficial",
         "d": {
-          "2026-12-12": 348
+          "2026-12-12": 378
         },
         "juego": "Just Chatting"
       },
@@ -2029,13 +2029,13 @@
         "d": {
           "2026-12-12": 346
         },
-        "juego": "VALORANT"
+        "juego": "Grand Theft Auto VI"
       },
       "jaadezz": {
         "id": "1173965512",
         "nombre": "Jaadezz",
         "d": {
-          "2026-12-12": 345
+          "2026-12-12": 427
         },
         "juego": "Albion Online"
       },
@@ -2059,9 +2059,9 @@
         "id": "31894912",
         "nombre": "Delt4Forc3",
         "d": {
-          "2026-12-12": 330
+          "2026-12-12": 443
         },
-        "juego": "Resident Evil 4"
+        "juego": "Just Chatting"
       },
       "alineetv": {
         "id": "96909398",
@@ -2070,10 +2070,34 @@
           "2026-12-12": 315
         },
         "juego": "Just Chatting"
+      },
+      "elroamz": {
+        "id": "145512583",
+        "nombre": "elroamz",
+        "d": {
+          "2026-12-12": 601
+        },
+        "juego": "Marvel Rivals"
+      },
+      "mintydewvt": {
+        "id": "863531160",
+        "nombre": "MintyDewVT",
+        "d": {
+          "2026-12-12": 369
+        },
+        "juego": "ASMR"
+      },
+      "whithblade": {
+        "id": "132214615",
+        "nombre": "whithblade",
+        "d": {
+          "2026-12-12": 366
+        },
+        "juego": "Albion Online"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T03:50:04Z"
+    "ultima_muestra": "2026-12-12T05:05:11Z"
   },
   "extras": {
     "descubrir": "2026-12-11"
