@@ -200,7 +200,7 @@
         "nombre": "x9nium",
         "d": {
           "2026-12-11": 2668,
-          "2026-12-12": 1410
+          "2026-12-12": 1750
         },
         "juego": "Counter-Strike"
       },
@@ -291,7 +291,8 @@
         "id": "688858334",
         "nombre": "ElPelotasssss",
         "d": {
-          "2026-12-11": 1235
+          "2026-12-11": 1235,
+          "2026-12-12": 723
         },
         "juego": "Albion Online"
       },
@@ -342,7 +343,7 @@
         "nombre": "blackelespanolito",
         "d": {
           "2026-12-11": 862,
-          "2026-12-12": 700
+          "2026-12-12": 1071
         },
         "juego": "Counter-Strike"
       },
@@ -586,7 +587,7 @@
         "nombre": "IsLautaARG00",
         "d": {
           "2026-12-11": 361,
-          "2026-12-12": 672
+          "2026-12-12": 727
         },
         "juego": "Rust"
       },
@@ -699,7 +700,7 @@
         "nombre": "Xurreriaivette",
         "d": {
           "2026-12-11": 681,
-          "2026-12-12": 568
+          "2026-12-12": 597
         },
         "juego": "Food & Drink"
       },
@@ -975,7 +976,8 @@
         "id": "20838704",
         "nombre": "gokedTV",
         "d": {
-          "2026-12-11": 871
+          "2026-12-11": 871,
+          "2026-12-12": 425
         },
         "juego": "VALORANT"
       },
@@ -1026,7 +1028,7 @@
         "nombre": "dilanzito",
         "d": {
           "2026-12-11": 1072,
-          "2026-12-12": 1798
+          "2026-12-12": 2067
         },
         "juego": "Rust"
       },
@@ -1352,7 +1354,8 @@
         "id": "1140571796",
         "nombre": "lapizarradeandres",
         "d": {
-          "2026-12-11": 910
+          "2026-12-11": 910,
+          "2026-12-12": 809
         },
         "juego": "Just Chatting"
       },
@@ -2009,7 +2012,7 @@
         "d": {
           "2026-12-12": 688
         },
-        "juego": "Just Chatting"
+        "juego": "Slots"
       },
       "lawlergg": {
         "id": "253605042",
@@ -2111,7 +2114,7 @@
         "id": "193032346",
         "nombre": "Ache",
         "d": {
-          "2026-12-12": 1150
+          "2026-12-12": 1179
         },
         "juego": "Fortnite"
       },
@@ -2143,7 +2146,7 @@
         "id": "77669901",
         "nombre": "DanielaAzuaje_",
         "d": {
-          "2026-12-12": 487
+          "2026-12-12": 509
         },
         "juego": "Grand Theft Auto VI"
       },
@@ -2151,7 +2154,7 @@
         "id": "604187751",
         "nombre": "Aurorafractubela_uwu",
         "d": {
-          "2026-12-12": 514
+          "2026-12-12": 530
         },
         "juego": "ASMR"
       },
@@ -2159,7 +2162,7 @@
         "id": "58486016",
         "nombre": "Evangelion0",
         "d": {
-          "2026-12-12": 863
+          "2026-12-12": 1133
         },
         "juego": "Path of Exile 2"
       },
@@ -2191,7 +2194,7 @@
         "id": "91752888",
         "nombre": "LucasRojo",
         "d": {
-          "2026-12-12": 532
+          "2026-12-12": 668
         },
         "juego": "VALORANT"
       },
@@ -2231,15 +2234,39 @@
         "id": "79774729",
         "nombre": "SpeedrunsEspanol",
         "d": {
-          "2026-12-12": 334
+          "2026-12-12": 544
+        },
+        "juego": "Hollow Knight: Silksong"
+      },
+      "phobyac": {
+        "id": "30211877",
+        "nombre": "Phobyac",
+        "d": {
+          "2026-12-12": 381
+        },
+        "juego": "World of Warcraft"
+      },
+      "resenascortas": {
+        "id": "165705750",
+        "nombre": "ResenasCortas",
+        "d": {
+          "2026-12-12": 372
         },
         "juego": "Just Chatting"
+      },
+      "lvlnube": {
+        "id": "103610038",
+        "nombre": "LVLNube",
+        "d": {
+          "2026-12-12": 338
+        },
+        "juego": "Karos"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-12T09:48:24Z"
+    "ultima_muestra": "2026-12-12T10:48:31Z"
   },
   "extras": {
-    "descubrir": "2026-12-11"
+    "descubrir": "2026-12-12"
   }
 }
