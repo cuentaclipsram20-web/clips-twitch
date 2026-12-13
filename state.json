@@ -941,7 +941,7 @@
         "d": {
           "2026-12-11": 5493,
           "2026-12-12": 3654,
-          "2026-12-13": 685
+          "2026-12-13": 885
         },
         "juego": "MARVEL Contest of Champions"
       },
@@ -1226,7 +1226,7 @@
         "d": {
           "2026-12-11": 365,
           "2026-12-12": 638,
-          "2026-12-13": 577
+          "2026-12-13": 582
         },
         "juego": "League of Legends"
       },
@@ -1857,7 +1857,7 @@
         "nombre": "lolmechs",
         "d": {
           "2026-12-12": 621,
-          "2026-12-13": 505
+          "2026-12-13": 512
         },
         "juego": "League of Legends"
       },
@@ -1902,7 +1902,7 @@
           "2026-12-12": 1306,
           "2026-12-13": 904
         },
-        "juego": "Just Chatting"
+        "juego": "Movie Night"
       },
       "sofikimmy": {
         "id": "109093498",
@@ -1933,9 +1933,9 @@
         "nombre": "RenRize",
         "d": {
           "2026-12-12": 822,
-          "2026-12-13": 708
+          "2026-12-13": 787
         },
-        "juego": "Minecraft"
+        "juego": "BioShock"
       },
       "realvil_": {
         "id": "1191297138",
@@ -2007,7 +2007,8 @@
         "id": "106852329",
         "nombre": "mumusiraneitor",
         "d": {
-          "2026-12-12": 496
+          "2026-12-12": 496,
+          "2026-12-13": 585
         },
         "juego": "Just Chatting"
       },
@@ -2048,7 +2049,8 @@
         "id": "231053562",
         "nombre": "CursedFiber78",
         "d": {
-          "2026-12-12": 1016
+          "2026-12-12": 1016,
+          "2026-12-13": 955
         },
         "juego": "Overwatch"
       },
@@ -2113,9 +2115,10 @@
         "id": "28344564",
         "nombre": "AGBIN3R",
         "d": {
-          "2026-12-12": 688
+          "2026-12-12": 688,
+          "2026-12-13": 354
         },
-        "juego": "Slots"
+        "juego": "Grand Theft Auto VI"
       },
       "lawlergg": {
         "id": "253605042",
@@ -2129,7 +2132,8 @@
         "id": "424999650",
         "nombre": "JugandorCriticonOficial",
         "d": {
-          "2026-12-12": 378
+          "2026-12-12": 378,
+          "2026-12-13": 505
         },
         "juego": "Just Chatting"
       },
@@ -2864,7 +2868,7 @@
         "nombre": "TheDarkraimola",
         "d": {
           "2026-12-12": 899,
-          "2026-12-13": 919
+          "2026-12-13": 952
         },
         "juego": "Just Chatting"
       },
@@ -2923,7 +2927,7 @@
         "d": {
           "2026-12-13": 671
         },
-        "juego": "Just Chatting"
+        "juego": "Path of Exile 2"
       },
       "pokemonunitelatam": {
         "id": "769141613",
@@ -2945,7 +2949,7 @@
         "id": "57555711",
         "nombre": "Pumuky",
         "d": {
-          "2026-12-13": 896
+          "2026-12-13": 1773
         },
         "juego": "Path of Exile 2"
       },
@@ -2985,9 +2989,9 @@
         "id": "59131475",
         "nombre": "Caprimint",
         "d": {
-          "2026-12-13": 1227
+          "2026-12-13": 1279
         },
-        "juego": "EXODUS"
+        "juego": "Just Chatting"
       },
       "keyboyzzz": {
         "id": "766802982",
@@ -3025,9 +3029,9 @@
         "id": "564659635",
         "nombre": "soybranflores",
         "d": {
-          "2026-12-13": 458
+          "2026-12-13": 644
         },
-        "juego": "Fortnite"
+        "juego": "Just Chatting"
       },
       "fahhkies": {
         "id": "55713896",
@@ -3041,7 +3045,7 @@
         "id": "1513945066",
         "nombre": "skynoriotransmisiones",
         "d": {
-          "2026-12-13": 597
+          "2026-12-13": 749
         },
         "juego": "Just Chatting"
       },
@@ -3052,10 +3056,50 @@
           "2026-12-13": 300
         },
         "juego": "Abyssal Lapidary"
+      },
+      "drogo": {
+        "id": "585585803",
+        "nombre": "drogo",
+        "d": {
+          "2026-12-13": 673
+        },
+        "juego": "MARVEL Contest of Champions"
+      },
+      "iaaras2": {
+        "id": "142932807",
+        "nombre": "iaaraS2",
+        "d": {
+          "2026-12-13": 497
+        },
+        "juego": "Just Chatting"
+      },
+      "natymoon": {
+        "id": "251125971",
+        "nombre": "NatyMoon",
+        "d": {
+          "2026-12-13": 471
+        },
+        "juego": "ASMR"
+      },
+      "onexxgg": {
+        "id": "698164435",
+        "nombre": "OneXxgg",
+        "d": {
+          "2026-12-13": 415
+        },
+        "juego": "Clash Royale"
+      },
+      "ing0dwetrust": {
+        "id": "648550822",
+        "nombre": "ing0dwetrust",
+        "d": {
+          "2026-12-13": 327
+        },
+        "juego": "Slots"
       }
     },
     "desde": "2026-12-11",
-    "ultima_muestra": "2026-12-13T02:41:49Z"
+    "ultima_muestra": "2026-12-13T04:29:55Z"
   },
   "extras": {
     "descubrir": "2026-12-12"
