@@ -2,16 +2,16 @@
   "pending": [],
   "streamers": {
     "illojuan": {
-      "live": false,
-      "started_at": "2026-12-11T19:14:08Z",
+      "live": true,
+      "started_at": "2026-12-17T17:02:16Z",
       "user_id": "90075649",
-      "game": "Left 4 Dead 2"
+      "game": "Grand Theft Auto VI"
     },
     "auronplay": {
       "live": true,
       "started_at": "2026-12-17T16:16:15Z",
       "user_id": "459331509",
-      "game": "Just Chatting"
+      "game": "Minecraft"
     },
     "thegrefg": {
       "live": true,
